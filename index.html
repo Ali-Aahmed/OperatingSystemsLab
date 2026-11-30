@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مراجعة نظم التشغيل (OS) — المحاضرات 1 إلى 5</title>
+<title>مراجعة نظم التشغيل (OS) — كل المحاضرات</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 
@@ -338,6 +338,35 @@ figure.fig figcaption{font-size:13.5px;color:#475b5a;margin-top:6px;line-height:
 .th.t0{background:#cfe0ff}.th.t1{background:#c9efd9}.th.t2{background:#fde0c4}.th.t3{background:#e4d6fb}
 .pbox.dead{border-color:var(--bad);background:var(--bad-soft)}
 .th.dead{background:#f5b3bd;color:#5b0d1b;animation:shake .25s 3}
+
+/* ===== lectures 5-7 additions ===== */
+.gs.c4{background:#7c3aed}.gs.c5{background:#0f766e}
+.gs.idle{background:repeating-linear-gradient(45deg,#8a97a6 0 4px,#6f7d8d 4px 8px)}
+.gtick{direction:ltr;display:flex;gap:2px;font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.gtick span{flex:none;text-align:left;border-left:1px solid var(--line);padding-left:3px}
+.rtbl{direction:ltr;font-size:13.5px;min-width:420px}
+.rtbl th,.rtbl td{text-align:center!important;padding:5px 8px}
+.rng{width:100%;max-width:340px;direction:ltr}
+.big{font-size:26px;font-weight:700;direction:ltr;display:inline-block}
+.regbox{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;margin:6px 0}
+.regbox .chip{font-size:14px}
+.thcol{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.8}
+.thcol.act{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,158,11,.3)}
+.thcol h4{margin:0 0 4px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:15px}
+.thcol .done{opacity:.5;text-decoration:line-through}
+.sem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;direction:ltr}
+.stt{display:inline-block;border-radius:99px;padding:0 12px;font-weight:700;font-size:13.5px;border:2px solid var(--line)}
+.stt.in{background:var(--good-soft);border-color:var(--good)}.stt.bl{background:var(--bad-soft);border-color:var(--bad)}
+.rgraph{display:grid;gap:8px;direction:ltr}
+.lk{display:inline-block;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-weight:700;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card)}
+.lk.t1{background:#cfe0ff;border-color:#2563eb;color:#0b1f4a}.lk.t2{background:#fde0c4;border-color:#d9731a;color:#4a2406}
+.coff{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:640px){.coff{grid-template-columns:1fr 1fr}}
+.cf{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);cursor:pointer;min-height:44px}
+.cf input{width:20px;height:20px;margin-top:5px;flex:none}
+.cf.off{border-color:var(--good);background:var(--good-soft)}
+.verdict{border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:700}
+.verdict.bad{background:var(--bad-soft);border:1px solid var(--bad)}.verdict.good{background:var(--good-soft);border:1px solid var(--good)}
 </style>
 </head>
 <body>
@@ -356,7 +385,7 @@ figure.fig figcaption{font-size:13.5px;color:#475b5a;margin-top:6px;line-height:
       <h1>مراجعة <span class="grad">Operating Systems</span></h1>
       <p class="lead">شرح مبسّط للمفاهيم بتجارب تفاعلية، وبنك أسئلة بتوضيح لكل إجابة، وأسئلة مقالية بإجابات نموذجية.</p>
       <div class="stats">
-        <div class="stat"><b data-n="5">5</b><span>محاضرات</span></div>
+        <div class="stat"><b data-n="8">8</b><span>محاضرات</span></div>
         <div class="stat"><b id="st-mcq">0</b><span>سؤال اختيار</span></div>
         <div class="stat"><b id="st-es">0</b><span>سؤال مقالي</span></div>
       </div>
@@ -384,6 +413,9 @@ figure.fig figcaption{font-size:13.5px;color:#475b5a;margin-top:6px;line-height:
   <button class="lt" data-l="2" role="tab"><b>المحاضرة 2</b><small>System Types, Services, System Calls &amp; Structure</small></button>
   <button class="lt" data-l="3" role="tab"><b>المحاضرة 3و4</b><small>Processes — States, PCB, Scheduling &amp; IPC</small></button>
   <button class="lt" data-l="4" role="tab"><b>المحاضرة 5</b><small>Threads &amp; Multithreading Models</small></button>
+  <button class="lt" data-l="5" role="tab"><b>المحاضرة 6</b></b><small>CPU Scheduling</small></button>
+  <button class="lt" data-l="6" role="tab"><b>المحاضرة 7</b><small>Process Synchronization</small></button>
+  <button class="lt" data-l="7" role="tab"><b>المحاضرة 8</b><small>Deadlocks</small></button>
 </div></div>
 <nav id="sub" role="tablist"><div class="wrap navin">
   <button role="tab" data-t="explain" class="act">شرح المفاهيم</button>
@@ -1124,6 +1156,453 @@ figure.fig figcaption{font-size:13.5px;color:#475b5a;margin-top:6px;line-height:
 </section>
 
 <div class="row nextrow"><button class="btn" data-go="4:quiz">التالي: الكويز ←</button></div>
+</div>
+<div class="panel" data-t="quiz" hidden></div>
+<div class="panel" data-t="essay" hidden></div>
+</div>
+<div class="lec" id="lec5" hidden>
+<div class="panel" data-t="explain">
+<section id="d-why">
+  <h2>١) ليه محتاجين CPU Scheduling؟</h2>
+  <p>تخيّل سوبر ماركت 🛒 فيه <b>كاشير واحد</b> (الـ CPU) وطابور زباين كبير (الـ Processes). الكاشير مش لازم يقف مستني زبون بيدوّر على فلوسه، يقدر يخدم اللي بعده. ده بالظبط الـ <b>Multiprogramming</b>: العمليات كتير في الذاكرة، لكن الـ core الواحد بيشغّل واحدة بس في اللحظة، والـ <b>Scheduler</b> هو اللي بيختار مين الجاي من الـ <b>Ready Queue</b>.</p>
+  <div class="def">الهدف: أعلى CPU Utilization، يعني متفضلش الـ CPU فاضي وعملية مستنية I/O</div>
+  <h3>الـ CPU–I/O Burst Cycle</h3>
+  <div class="card">
+    <p>أي process بتتبدّل بين <b>CPU burst</b> (تنفيذ) و<b>I/O burst</b> (مستنية جهاز)، وبتبدأ بـ CPU burst وبتخلص بـ CPU burst أخير يطلب الإنهاء.</p>
+    <p>🟢 <b>I/O-bound:</b> bursts كتير <i>قصيرة</i> (محرر نصوص، GUI).</p>
+    <p>🔴 <b>CPU-bound:</b> bursts قليلة <i>طويلة</i> (Rendering فيديو، تدريب ML).</p>
+  </div>
+  <h3>إمتى الـ Scheduler بياخد قرار؟ (٤ نقاط)</h3>
+  <div class="tw"><table class="tbl">
+    <tr><th>النقطة</th><th>التحوّل</th><th>الغالب</th></tr>
+    <tr><td>1</td><td>Running ← Waiting (طلبت I/O)</td><td>العملية سابت الـ CPU بنفسها</td></tr>
+    <tr><td>2</td><td>Running ← Ready (timer interrupt)</td><td>الـ OS خد الـ CPU بالقوة (Preemptive)</td></tr>
+    <tr><td>3</td><td>Waiting ← Ready (خلص الـ I/O)</td><td>ممكن تعمل Preemption لو الجاية أهم</td></tr>
+    <tr><td>4</td><td>Termination (خلصت)</td><td>العملية سابت الـ CPU بنفسها</td></tr>
+  </table></div>
+  <div class="callout">💡 لو القرار بيحصل في النقطتين 1 و4 بس ← النظام <b>Non-Preemptive</b>. لو في 2 و3 كمان ← <b>Preemptive</b>.</div>
+</section>
+
+<section id="d-basics">
+  <h2>٢) Scheduler و Dispatcher والـ Preemption والمعايير</h2>
+  <div class="tw"><table class="tbl">
+    <tr><th></th><th>CPU Scheduler 🧠</th><th>Dispatcher 💪</th></tr>
+    <tr><td>الدور</td><td>بيختار process من الـ Ready Queue</td><td>بيدّي الـ CPU فعلياً للمختارة</td></tr>
+    <tr><td>الشغل</td><td>قرار (خوارزمية)</td><td>1) Context switch (حفظ PCB القديمة وتحميل الجديدة) 2) التحويل لـ User mode 3) القفز لمكان الـ PC الصح</td></tr>
+  </table></div>
+  <p><b>Dispatch Latency</b> = الوقت اللي الـ dispatcher بياخده عشان يوقّف process ويبدأ التانية. ده وقت ضايع.</p>
+  <div class="tw"><table class="tbl">
+    <tr><th>الجانب</th><th>Non-Preemptive</th><th>Preemptive</th></tr>
+    <tr><td>التحكم</td><td>العملية معاها الـ CPU لحد ما تخلص أو تستنى</td><td>الـ OS ممكن يسحب الـ CPU بالقوة</td></tr>
+    <tr><td>الاستجابة</td><td>ضعيفة للأنظمة التفاعلية</td><td>ممتازة</td></tr>
+    <tr><td>Overhead</td><td>قليل</td><td>أعلى (context switches أكتر)</td></tr>
+    <tr><td>البيانات المشتركة</td><td>أأمن</td><td>محتاجة locks</td></tr>
+    <tr><td>أمثلة</td><td>Windows 3.1, MS-DOS</td><td>Windows 10/11, Linux, macOS</td></tr>
+  </table></div>
+  <h3>معايير المقارنة بين الخوارزميات</h3>
+  <div class="gl">
+    <div><b>CPU Utilization</b> — نسبة انشغال الـ CPU (عايزينها <b>أعلى</b>).</div>
+    <div><b>Throughput</b> — عدد العمليات المنتهية في الوحدة الزمنية (<b>أعلى</b>).</div>
+    <div><b>Turnaround</b> — من التسليم للانتهاء (<b>أقل</b>).</div>
+    <div><b>Waiting</b> — الوقت في الـ Ready Queue (<b>أقل</b>).</div>
+    <div><b>Response</b> — من التسليم لأول رد (<b>أقل</b>).</div>
+  </div>
+  <div class="callout">⚖️ مستحيل نحسّن كل المعايير مع بعض. الأنظمة التفاعلية بتهتم بـ <b>Response time</b> والـ Batch بـ <b>Throughput</b>.</div>
+</section>
+
+<section id="d-gantt">
+  <h2>٣) إزاي تقرا Gantt Chart وتحسب الأزمنة</h2>
+  <p>الـ Gantt Chart شريط زمني بيوضّح مين استخدم الـ CPU ومن إمتى لإمتى. القوانين:</p>
+  <div class="card">
+    <p><b>CT</b> (Completion Time) = الحافة اليمين للعملية في الشارت (آخر مرة خلصت فيها).</p>
+    <p><b>TAT</b> = CT − AT</p>
+    <p><b>WT</b> = TAT − BT</p>
+    <p><b>RT</b> = (أول مرة خدت CPU) − AT</p>
+  </div>
+  <div class="def">مثال FCFS: P1(AT=0, BT=5) وP2(AT=1, BT=3) ← P1: CT=5, WT=0. P2: CT=8, TAT=7, WT=4, RT=4. المتوسط WT = 2 ms</div>
+</section>
+
+<section id="d-alg">
+  <h2>٤) الخوارزميات</h2>
+  <h3>1) FCFS — الأول يخدم الأول</h3>
+  <div class="card">
+    <p>Queue عادية FIFO و<b>Non-Preemptive</b> (زي الطابور في السوبر ماركت). بتتستخدم في الـ Batch.</p>
+    <p>مثال (الكل AT=0): P1=21, P2=3, P3=6, P4=2. بترتيب P1,P2,P3,P4 ← متوسط WT = <b>18.75</b> ms. بترتيب P4,P2,P3,P1 ← متوسط WT = <b>4.5</b> ms.</p>
+    <p>✅ بسيطة وعادلة. ❌ <b>Convoy effect</b>: العمليات القصيرة بتستنى ورا واحدة طويلة، ومتوسط الانتظار وحش، ومش مناسبة للتفاعلي.</p>
+  </div>
+  <h3>2) SJF / SRTF — الأقصر الأول</h3>
+  <div class="card">
+    <p>بيختار العملية صاحبة <b>أقصر CPU burst جاي</b>. بيدّي أقل متوسط WT (<b>Optimal</b>). <b>SJF</b> = Non-preemptive، و<b>SRTF</b> = Preemptive (لو جت عملية أقصر من المتبقي بتاع الشغّالة بتاخد الـ CPU).</p>
+    <p>❌ صعب تتوقع طول الـ burst، وممكن <b>يجوّع</b> (Starvation) العمليات الطويلة.</p>
+    <p>مثال SJF: P1(0,6) P2(2,8) P3(4,7) P4(5,3) ← الترتيب P1,P4,P3,P2 ومتوسط WT = (0+1+5+14)/4 = <b>5</b>.</p>
+    <p>مثال SRTF: P1(0,8) P2(1,4) P3(2,9) P4(3,5) ← متوسط WT = <b>6.5</b> (مقابل 7.75 لو non-preemptive).</p>
+  </div>
+  <div class="lab">
+    <span class="lab-title">🧪 تجربة ١: شغّل الخوارزميات بنفسك</span>
+    <p class="muted" style="margin:2px 0">نفس العمليات: P1(AT0,BT8) P2(AT1,BT4) P3(AT2,BT9) P4(AT3,BT5). اختار خوارزمية وقارن المتوسطات.</p>
+    <div class="tabs" id="D-alg"></div>
+    <div class="row" id="D-qrow" hidden><label>الـ Quantum: <select class="sel-q" id="D-q"><option>2</option><option selected>4</option><option>8</option></select></label></div>
+    <div class="gantt" id="D-gantt"></div>
+    <div class="gtick" id="D-tick"></div>
+    <div class="tw"><table class="tbl rtbl" id="D-tbl"></table></div>
+    <div class="msg" id="D-msg"></div>
+  </div>
+  <h3>3) Priority Scheduling</h3>
+  <div class="card">
+    <p>كل process ليها رقم أولوية (<b>الأصغر = الأعلى</b>). ممكن Preemptive أو Non. المشكلة: <b>Starvation</b> للأولوية المنخفضة. الحل: <b>Aging</b> بنرفّع أولوية اللي مستنية من زمان (مثلاً ننقص رقمها 1 كل 15 دقيقة).</p>
+    <p>مثال Preemptive: P1(0,10,prio3) P2(1,1,prio1) P3(2,2,prio4) P4(3,5,prio2). الشارت: P1(0-1) P2(1-2) P1(2-3) P4(3-8) P1(8-16) P3(16-18). متوسط WT = (6+0+14+0)/4 = <b>5.0</b>.</p>
+  </div>
+  <h3>4) Round Robin (RR)</h3>
+  <div class="card">
+    <p>للأنظمة Time-sharing. الـ Ready Queue دايرية FIFO وكل process بتاخد <b>Time Quantum (q)</b> (10–100 ms) وبعدها بترجع آخر الطابور.</p>
+    <p>q كبير جداً (∞) ← بيتحول لـ <b>FCFS</b>. q صغير جداً ← overhead الـ context switch بياكل الـ CPU.</p>
+    <p><b>CPU Efficiency = q / (q + s)</b> حيث s زمن الـ context switch.</p>
+    <p>مثال: P1=4, P2=5, P3=3 (q=2) ← الشارت P1 P2 P3 P1 P2 P3 P2 (0-2-4-6-8-10-11-12) ومتوسط WT = (4+7+8)/3 ≈ <b>6.33</b>.</p>
+  </div>
+  <div class="lab">
+    <span class="lab-title">🧪 تجربة ٢: الـ Quantum والـ Overhead</span>
+    <p class="muted" style="margin:2px 0">حرّك q و s وشوف الـ CPU بيتضيّع قد إيه في التبديل.</p>
+    <div class="mrow"><span>q = <b id="D-qv">10</b> ms</span><input type="range" class="rng" id="D-q2" min="1" max="50" value="10"></div>
+    <div class="mrow"><span>s = <b id="D-sv">1</b> ms</span><input type="range" class="rng" id="D-s2" min="1" max="5" value="1"></div>
+    <div class="mrow"><span>Efficiency</span><div class="bar"><i class="blue" id="D-eb"></i></div></div>
+    <div class="msg" id="D-emsg"></div>
+  </div>
+  <h3>5) MLQ و MLFQ (اختياري)</h3>
+  <div class="tw"><table class="tbl">
+    <tr><th></th><th>MLQ</th><th>MLFQ</th></tr>
+    <tr><td>الفكرة</td><td>طوابير منفصلة (Foreground RR، Background FCFS) والـ process <b>ثابتة</b> في طابورها</td><td>العملية <b>بتنتقل</b> بين الطوابير حسب سلوكها</td></tr>
+    <tr><td>الاستخدام</td><td>Embedded وReal-Time</td><td>نسخ منه في Windows وmacOS</td></tr>
+  </table></div>
+  <div class="card">
+    <p><b>قواعد MLFQ:</b></p>
+    <ul><li>أي process جديدة تبدأ في أعلى طابور (Q0).</li>
+    <li>لو استهلكت الـ quantum كله ومخلصتش ← <b>بتنزل</b> للطابور اللي تحت (Demote).</li>
+    <li>لو اتقاطعت من طابور أعلى قبل ما تخلّص الـ quantum ← <b>بتفضل في نفس الطابور</b> وبتكمّل باقي الـ quantum (مش بيتصفّر).</li>
+    <li>الطابور الأقل بيشتغل بس لو اللي فوقه فاضي.</li></ul>
+  </div>
+  <h3>جدول المقارنة</h3>
+  <div class="tw"><table class="tbl">
+    <tr><th>الخوارزمية</th><th>Preemptive؟</th><th>Starvation؟</th><th>أهم حاجة</th></tr>
+    <tr><td>FCFS</td><td>لأ</td><td>لأ</td><td>الأبسط، Convoy effect</td></tr>
+    <tr><td>SJF / SRTF</td><td>الاتنين</td><td>آه (الطويلة)</td><td>أقل متوسط WT</td></tr>
+    <tr><td>Priority</td><td>الاتنين</td><td>آه (الأولوية الواطية)</td><td>مرنة، الحل Aging</td></tr>
+    <tr><td>Round Robin</td><td>آه</td><td>لأ</td><td>أحسن Response time</td></tr>
+    <tr><td>MLQ</td><td>آه</td><td>آه</td><td>تعيين ثابت للطابور</td></tr>
+    <tr><td>MLFQ</td><td>آه</td><td>لأ (مع Aging)</td><td>الأكثر تكيّفاً</td></tr>
+  </table></div>
+</section>
+
+<section id="d-sum">
+  <h2>ملخص سريع قبل الأسئلة</h2>
+  <div class="card"><ul>
+    <li>I/O-bound: bursts قصيرة كتير. CPU-bound: bursts طويلة قليلة.</li>
+    <li>Scheduler بيختار، Dispatcher بينفّذ التسليم (context switch + user mode + jump to PC).</li>
+    <li>TAT = CT − AT، WT = TAT − BT، RT = أول CPU − AT.</li>
+    <li>FCFS: Convoy. SJF/SRTF: أقل WT لكن Starvation. Priority: Aging. RR: أحسن Response، وكفاءة = q/(q+s).</li>
+    <li>MLQ ثابت، MLFQ ديناميكي (demote لما تخلّص الـ quantum).</li>
+    <li>لا يوجد Scheduler بيحسّن كل المعايير مع بعض.</li>
+  </ul></div>
+  <h3>قاموس سريع</h3>
+  <div class="gl">
+    <div><b>Ready Queue</b> — طابور العمليات الجاهزة.</div>
+    <div><b>Burst</b> — فترة تنفيذ متواصلة على الـ CPU.</div>
+    <div><b>Convoy effect</b> — القصيرة بتستنى ورا الطويلة.</div>
+    <div><b>Aging</b> — رفع أولوية اللي مستنية من زمان.</div>
+    <div><b>Quantum</b> — شريحة الوقت في RR.</div>
+    <div><b>Dispatch latency</b> — زمن التبديل بين عمليتين.</div>
+    <div><b>Starvation</b> — عملية مبتاخدش الـ CPU أبداً.</div>
+    <div><b>Gantt</b> — شريط زمني للتنفيذ.</div>
+  </div>
+</section>
+<div class="row nextrow"><button class="btn" data-go="5:quiz">التالي: الكويز ←</button></div>
+</div>
+<div class="panel" data-t="quiz" hidden></div>
+<div class="panel" data-t="essay" hidden></div>
+</div>
+<div class="lec" id="lec6" hidden>
+<div class="panel" data-t="explain">
+<section id="e-race">
+  <h2>١) المشكلة: عمليات بتتشارك في بيانات</h2>
+  <p>تخيّل <b>حساب بنكي مشترك</b> 🏦 وإنت وصاحبك بتسحبوا منه في نفس اللحظة من فرعين مختلفين. كل واحد قرا الرصيد، خصم، وكتب النتيجة. لو الاتنين قروا نفس الرصيد قبل ما حد يكتب ← واحدة من العمليتين <b>هتضيع</b>.</p>
+  <div class="card">
+    <p>الـ <b>Cooperating Process</b> بتأثّر أو بتتأثّر بعمليات تانية، وممكن تشارك الكود والبيانات (shared memory أو message passing). المشكلة: الوصول المتزامن بيعمل <b>Data inconsistency</b>.</p>
+    <p>مثال <b>Producer–Consumer</b>: متغير مشترك <code>count</code> بيعد العناصر في الـ buffer. الـ Producer بيعمل <code>count++</code> والـ Consumer بيعمل <code>count--</code>.</p>
+  </div>
+  <h3>ليه <code>count++</code> مش Atomic؟</h3>
+  <div class="card">
+    <p><code>count++</code> = <b>LOAD</b> ثم <b>ADD</b> ثم <b>STORE</b> (٣ خطوات). و<code>count--</code> = LOAD ثم SUB ثم STORE. الخطوات دي ممكن تتداخل فيضيع تحديث.</p>
+  </div>
+  <div class="tw"><table class="tbl">
+    <tr><th>الخطوة</th><th>العملية</th><th>الفعل</th><th>النتيجة</th></tr>
+    <tr><td>T0</td><td>Producer</td><td>Read count (5)</td><td>reg1 = 5</td></tr>
+    <tr><td>T1</td><td>Producer</td><td>Increment reg1</td><td>reg1 = 6</td></tr>
+    <tr><td>T2</td><td>Consumer</td><td>Read count (5)</td><td>reg2 = 5</td></tr>
+    <tr><td>T3</td><td>Consumer</td><td>Decrement reg2</td><td>reg2 = 4</td></tr>
+    <tr><td>T4</td><td>Producer</td><td>Write reg1</td><td>count = 6</td></tr>
+    <tr><td>T5</td><td>Consumer</td><td>Write reg2</td><td>count = <b>4</b> ❌ (الصح 5)</td></tr>
+  </table></div>
+  <div class="def">Race Condition = عدة عمليات بتوصل لنفس البيانات في نفس الوقت، والنتيجة بتعتمد على ترتيب الوصول</div>
+  <div class="callout">🔑 تلات عناصر لازم تكون موجودة: <b>Shared data</b> + <b>Concurrent access</b> + <b>ترتيب التنفيذ بيغيّر النتيجة</b>. ومش كل وصول متزامن Race: لو كل الـ threads <b>بتقرا بس</b> مفيش مشكلة. المشكلة لو واحد على الأقل <b>بيكتب</b>.</div>
+  <div class="lab">
+    <span class="lab-title">🧪 تجربة ١: اعمل الـ Race Condition بإيدك</span>
+    <p class="muted" style="margin:2px 0">count = 5. الـ Producer يعمل count++ والـ Consumer يعمل count--. دوس على الأزرار بأي ترتيب. جرّب P،P،C،C،P،C وبعدها شغّل الـ Mutex.</p>
+    <label class="swt"><input type="checkbox" id="E-mx"> 🔒 فعّل Mutex lock حوالين الـ critical section</label>
+    <div class="cr">
+      <div class="thcol" id="E-p"></div>
+      <div class="thcol" id="E-c"></div>
+    </div>
+    <div class="regbox"><span class="chip">count = <b id="E-cnt">5</b></span><span class="chip">reg1 = <b id="E-r1">-</b></span><span class="chip">reg2 = <b id="E-r2">-</b></span></div>
+    <div class="row"><button class="btn" id="E-bp">▶ خطوة Producer</button><button class="btn" id="E-bc">▶ خطوة Consumer</button><button class="btn alt" id="E-br">↺ من الأول</button></div>
+    <div class="msg" id="E-msg">دوس على خطوة 👆</div>
+  </div>
+</section>
+
+<section id="e-cs">
+  <h2>٢) مشكلة الـ Critical Section</h2>
+  <div class="def">Critical Section = الكود اللي بيلمس بيانات مشتركة. كل process لازم تطلب إذن قبل ما تدخله وتحرّره بعده</div>
+  <pre class="code">while (true) {
+    // Entry Section   (اطلب الإذن)
+    lock (_lock) {
+        // Critical Section
+        counter++;
+    }
+    // Exit Section    (حرّر)
+    // Remainder Section
+}</pre>
+  <h3>الشروط التلاتة لأي حل صح</h3>
+  <div class="tw"><table class="tbl">
+    <tr><th>الشرط</th><th>المعنى</th></tr>
+    <tr><td><b>Mutual Exclusion</b></td><td>عملية واحدة بس جوه الـ C.S. في نفس الوقت</td></tr>
+    <tr><td><b>Progress</b></td><td>لو الـ C.S. فاضي وفي عملية عايزة تدخل، القرار يتاخد من غير تأجيل لا نهائي. والعملية اللي في الـ <b>remainder section</b> متمنعش غيرها</td></tr>
+    <tr><td><b>Bounded Waiting</b></td><td>في حد أقصى لعدد المرات اللي غيرك يدخل فيها قبل ما دورك ييجي (مفيش تجويع)</td></tr>
+  </table></div>
+</section>
+
+<section id="e-mutex">
+  <h2>٣) Mutex Locks و Spinlocks</h2>
+  <div class="card">
+    <p><b>Mutex</b> = قفل بيمسكه process واحدة بس. <code>acquire()</code> بتستنى لو القفل مش متاح، و<code>release()</code> بتحرره.</p>
+    <pre class="code">acquire() {
+    while (!available)
+        ;                // busy wait
+    available = false;
+}
+release() { available = true; }</pre>
+    <p>⚠️ الاتنين لازم يبقوا <b>Atomic</b>، وإلا ممكن threads اتنين يعدّوا الـ <code>while</code> مع بعض.</p>
+  </div>
+  <h3>Spinlock</h3>
+  <p>هو Mutex بيعمل <b>busy waiting</b> (بيلف في مكانه) بدل ما يسيب الـ CPU. قاعدة الإبهام: استخدمه لو القفل هيتمسك <b>أقل من context switchين</b>.</p>
+  <div class="tw"><table class="tbl">
+    <tr><th>المزايا</th><th>العيوب</th></tr>
+    <tr><td>مفيش overhead لـ context switch<br>سريع للـ critical sections القصيرة</td><td>بيضيّع CPU cycles<br>مش كفء للانتظار الطويل</td></tr>
+  </table></div>
+  <div class="callout">📊 <b>Lock Contention:</b> contended = thread بتتحجز لأن غيرها ماسك القفل. uncontended = متاح فوراً. Spinlocks بتشتغل أحسن مع <b>contention قليل</b> وcritical sections <b>قصيرة</b>.</div>
+</section>
+
+<section id="e-sem">
+  <h2>٤) Semaphores</h2>
+  <div class="def">Semaphore = متغير integer بيتلمس بس من خلال عمليتين Atomic: wait() و signal()</div>
+  <pre class="code">wait(S) {              signal(S) {
+    while (S &lt;= 0) ;        S++;
+    S--;                  }
+}</pre>
+  <p><code>wait()</code> = <b>P</b> (نقّص أو استنى لو مفيش). <code>signal()</code> = <b>V</b> (زوّد وصحّي حد مستني). أمرن من الـ Mutex.</p>
+  <h3>الـ Binary Semaphore</h3>
+  <div class="tw"><table class="tbl">
+    <tr><th>العملية</th><th>لو S = 1</th><th>لو S = 0</th></tr>
+    <tr><td>wait(S)</td><td>S = 0 وكمّل</td><td>العملية بتتعمل <b>Block</b></td></tr>
+    <tr><td>signal(S)</td><td colspan="2">لو في مستنيين ← صحّي واحد منهم. لو مفيش ← S = 1</td></tr>
+  </table></div>
+  <div class="card">
+    <p><b>استخدام ١ — الحماية (Mutual Exclusion):</b> القيمة الابتدائية <b>1</b>. wait قبل الـ C.S. وsignal بعدها.</p>
+    <p><b>استخدام ٢ — الترتيب (Ordering):</b> عايز S1 في P1 تتنفّذ قبل S2 في P2؟ القيمة الابتدائية <b>0</b>. P2 بتعمل wait() فتستنى، وP1 بعد S1 بتعمل signal(). ومن غير busy waiting.</p>
+    <pre class="code">SemaphoreSlim synch = new(0, 1);
+// P1:                 // P2:
+S1();                  synch.Wait();
+synch.Release();       S2();</pre>
+  </div>
+  <div class="tw"><table class="tbl">
+    <tr><th>Binary Semaphore</th><th>Counting Semaphore</th></tr>
+    <tr><td>القيمة 0 أو 1 فقط<br>يعادل Mutex<br>للـ Mutual exclusion البسيط</td><td>أي قيمة integer<br>بيتحكم في مورد له instances كتير<br>مثال: pool من 5 طابعات (القيمة الابتدائية 5)</td></tr>
+  </table></div>
+  <div class="lab">
+    <span class="lab-title">🧪 تجربة ٢: Binary Semaphore (S = 1)</span>
+    <p class="muted" style="margin:2px 0">A وB عايزين نفس الـ critical section. جرّب wait وsignal من الاتنين وشوف مين بيتعمله block.</p>
+    <div class="sem"><span class="chip">S = <b id="F-s">1</b></span><span>A: <span class="stt" id="F-a">idle</span></span><span>B: <span class="stt" id="F-b">idle</span></span><span>Queue: <b id="F-q">[ ]</b></span></div>
+    <div class="row"><button class="btn alt" id="F-aw">A: wait()</button><button class="btn alt" id="F-as">A: signal()</button><button class="btn alt" id="F-bw">B: wait()</button><button class="btn alt" id="F-bs">B: signal()</button><button class="btn alt" id="F-r">↺</button></div>
+    <div class="msg" id="F-msg">جرّب 👆</div>
+  </div>
+  <h3>Mutex ضد Semaphore</h3>
+  <div class="tw"><table class="tbl">
+    <tr><th>الجانب</th><th>Mutex (Spinlock)</th><th>Binary Semaphore</th></tr>
+    <tr><td>القيم</td><td>Boolean</td><td>Integer (0/1)</td></tr>
+    <tr><td>Busy waiting</td><td>آه (عادةً)</td><td>اختياري</td></tr>
+    <tr><td>Blocking</td><td>لأ (الأساسي)</td><td>آه (مع queue)</td></tr>
+    <tr><td>الاستخدام</td><td>Mutual exclusion بس</td><td>Mutual exclusion + Ordering</td></tr>
+    <tr><td>التعقيد</td><td>بسيط</td><td>أكثر مرونة</td></tr>
+  </table></div>
+  <div class="callout">🛠️ بديل خفيف للـ counter: <code>Interlocked.Increment(ref counter)</code> بينفّذ الزيادة <b>atomic</b> من غير lock.</div>
+</section>
+
+<section id="e-sum">
+  <h2>ملخص سريع قبل الأسئلة</h2>
+  <div class="card"><ul>
+    <li>Race condition: shared data + concurrent access + الترتيب بيغيّر النتيجة. <code>count++</code> = load, add, store.</li>
+    <li>C.S. = كود بيلمس shared data. الشروط: Mutual Exclusion, Progress, Bounded Waiting.</li>
+    <li>Mutex: acquire/release لازم atomic. Spinlock = mutex بـ busy wait، للـ locks القصيرة.</li>
+    <li>Semaphore: wait (P) / signal (V). Binary للحماية (1) وللترتيب (0). Counting للموارد المتعددة.</li>
+    <li>Blocking بيوفّر CPU، busy waiting بيوفّر الـ context switch.</li>
+  </ul></div>
+  <h3>قاموس سريع</h3>
+  <div class="gl">
+    <div><b>Race condition</b> — النتيجة بتتحدد بسباق التوقيت.</div>
+    <div><b>Atomic</b> — بتتنفّذ كاملة من غير ما حد يقاطعها.</div>
+    <div><b>Critical section</b> — كود بيلمس shared data.</div>
+    <div><b>Mutex</b> — قفل بيمسكه واحد.</div>
+    <div><b>Spinlock</b> — mutex بيلف (busy wait).</div>
+    <div><b>Contention</b> — منافسة threads كتير على قفل.</div>
+    <div><b>Semaphore</b> — integer بـ wait/signal.</div>
+    <div><b>Busy waiting</b> — انتظار بيحرق CPU.</div>
+  </div>
+</section>
+<div class="row nextrow"><button class="btn" data-go="6:quiz">التالي: الكويز ←</button></div>
+</div>
+<div class="panel" data-t="quiz" hidden></div>
+<div class="panel" data-t="essay" hidden></div>
+</div>
+<div class="lec" id="lec7" hidden>
+<div class="panel" data-t="explain">
+<section id="f-what">
+  <h2>١) يعني إيه Deadlock؟</h2>
+  <p>تخيّل <b>تقاطع طرق</b> 🚗 فيه عربيات من 4 اتجاهات، كل عربية واقفة في نص التقاطع وبتستنى اللي قدامها تتحرك، واللي قدامها بتستنى اللي بعدها. محدّش يتحرك! ده Deadlock. الحل إن عربية ترجع لورا (<b>Preempt + Rollback</b>)، وممكن عربيات كتير ترجع، وممكن Starvation.</p>
+  <h3>الـ System Model</h3>
+  <div class="card">
+    <p>النظام فيه عدد <b>محدود</b> من الموارد R1…Rm (CPU cycles، memory، I/O)، وكل نوع Ri له Wi instances. الـ OS هو <b>Resource Allocator</b>.</p>
+    <p>أي process بتستخدم المورد بالترتيب ده: <b>1) Request ← 2) Use ← 3) Release</b>.</p>
+  </div>
+  <div class="tw"><table class="tbl">
+    <tr><th>التصنيف</th><th>المعنى</th><th>أمثلة</th></tr>
+    <tr><td>Sharable</td><td>أكتر من process مع بعض</td><td>ملفات Read-only</td></tr>
+    <tr><td>Non-sharable</td><td>process واحدة بس</td><td>Printer</td></tr>
+    <tr><td>Preemptable</td><td>ينفع تتسحب وترجع بأمان</td><td>Memory, CPU registers</td></tr>
+    <tr><td>Non-preemptable</td><td>سحبها بيبوّظ الشغل</td><td>Printer, tape drive</td></tr>
+    <tr><td>Reusable</td><td>تتستخدم ثم تترجع</td><td>CPUs, memory, files, semaphores</td></tr>
+    <tr><td>Consumable</td><td>بتتولّد وبتتستهلك</td><td>Interrupts, signals, messages</td></tr>
+  </table></div>
+  <div class="callout">⚠️ Reusable: Deadlock لو كل process ماسكة مورد وطالبة تاني. Consumable: Deadlock لو <code>receive_message()</code> blocking.</div>
+  <div class="def">Deadlock = كل process في مجموعة مستنية حدث لا يقدر يعمله إلا process تانية في نفس المجموعة</div>
+  <p>مش Starvation: في Deadlock <b>المجموعة كلها</b> واقفة للأبد.</p>
+</section>
+
+<section id="f-coff">
+  <h2>٢) شروط Coffman الأربعة</h2>
+  <p>الـ Deadlock ممكن يحصل لو الأربع شروط اتحققوا <b>مع بعض</b>. كسر <b>واحد</b> بس يمنعه.</p>
+  <div class="tw"><table class="tbl">
+    <tr><th>الشرط</th><th>المعنى</th></tr>
+    <tr><td><b>Mutual Exclusion</b></td><td>مورد يستخدمه process واحدة بس في المرة</td></tr>
+    <tr><td><b>Hold and Wait</b></td><td>process ماسكة مورد وبتستنى موارد ماسكها غيرها</td></tr>
+    <tr><td><b>No Preemption</b></td><td>المورد مبيتحرّرش إلا بإرادة اللي ماسكه بعد ما يخلص</td></tr>
+    <tr><td><b>Circular Wait</b></td><td>دايرة من العمليات كل واحدة بتستنى اللي بعدها</td></tr>
+  </table></div>
+  <div class="lab">
+    <span class="lab-title">🧪 تجربة ١: اكسر شرط وشوف</span>
+    <p class="muted" style="margin:2px 0">كل شرط متفعّل ✔️. شيل علامة أي شرط (يعني كسرته) وشوف هل الـ Deadlock لسه ممكن.</p>
+    <div class="coff" id="G-c"></div>
+    <div class="verdict bad" id="G-v"></div>
+  </div>
+</section>
+
+<section id="f-rag">
+  <h2>٣) Resource-Allocation Graph (RAG)</h2>
+  <div class="card">
+    <p><b>P = {P1…Pn}</b> العمليات (دواير). <b>R = {R1…Rm}</b> الموارد (مربعات، كل نقطة = instance).</p>
+    <p><b>Request edge:</b> Pi ← Rj (بالسهم من Pi لـ Rj) = Pi طالبة instance.</p>
+    <p><b>Assignment edge:</b> Rj ← Pi (من Rj لـ Pi) = Pi ماسكة instance.</p>
+  </div>
+  <div class="tw"><table class="tbl">
+    <tr><th>شكل الـ Graph</th><th>النتيجة</th></tr>
+    <tr><td>مفيش Cycle</td><td>مفيش Deadlock</td></tr>
+    <tr><td>Cycle وكل مورد له instance واحد</td><td><b>Deadlock أكيد</b></td></tr>
+    <tr><td>Cycle وفي موارد متعددة الـ instances</td><td>ممكن: محتاج تحليل أكتر (الـ cycle شرط لازم مش كافي)</td></tr>
+  </table></div>
+  <h3>أمثلة محلولة</h3>
+  <div class="card">
+    <p><b>مثال ١ (من غير cycle):</b> P1 ماسكة R2 وطالبة R1. P2 ماسكة R1 وR2 وطالبة R3. P3 ماسكة R3. مفيش cycle ← مفيش deadlock.</p>
+    <p><b>مثال ٢ (Deadlock):</b> نفس الرسمة + P3 طلبت R2. بقى فيه cycles: (P1,R1,P2,R3,P3,R2,P1) و(P2,R3,P3,R2,P2). P1 مستنية P2، P2 مستنية P3، P3 مستنية P1 أو P2 ← <b>Deadlock</b>.</p>
+    <p><b>مثال ٣ (Cycle من غير Deadlock):</b> R1 له instancesين (P2,P3)، وR2 له instancesين (P1,P4). P1 طالبة R1 وP3 طالبة R2. فيه cycle (R2,P1,R1,P3,R2) لكن P2 وP4 مش مستنيين، هيخلّصوا ويحرّروا ← P1 وP3 هياخدوا الموارد ← <b>مفيش deadlock</b>.</p>
+  </div>
+  <div class="lab">
+    <span class="lab-title">🧪 تجربة ٢: Deadlock ولا لأ؟</span>
+    <div id="G-q"></div>
+  </div>
+</section>
+
+<section id="f-handle">
+  <h2>٤) إزاي نتعامل مع الـ Deadlock؟</h2>
+  <div class="tw"><table class="tbl">
+    <tr><th>الطريقة</th><th>الفكرة</th></tr>
+    <tr><td><b>Prevention</b></td><td>نصمّم النظام بحيث شرط واحد على الأقل مستحيل يتحقق</td></tr>
+    <tr><td><b>Avoidance</b></td><td>نستخدم معلومات مسبقة عشان نفضل في <b>safe state</b></td></tr>
+    <tr><td><b>Detection &amp; Recovery</b></td><td>نسيب الـ Deadlock يحصل، نكتشفه ونصلّحه</td></tr>
+    <tr><td><b>Ignore (Ostrich)</b></td><td>نتجاهله. بتستخدمه أغلب الأنظمة العامة، فالمبرمج لازم ينتبه</td></tr>
+  </table></div>
+  <div class="callout">ℹ️ Unsafe state مش معناها حصل deadlock؛ معناها <b>ممكن</b> يحصل.</div>
+  <h3>Prevention: اكسر شرط</h3>
+  <div class="tw"><table class="tbl">
+    <tr><th>الشرط</th><th>إزاي تكسره</th><th>العيب</th></tr>
+    <tr><td>Mutual Exclusion</td><td>اعمل الموارد Sharable (ملفات read-only)</td><td>مستحيل للـ printers والـ locks</td></tr>
+    <tr><td>Hold and Wait</td><td>اطلب كل موارد في البداية أو متطلبش إلا وإنت مش ماسك حاجة</td><td>استغلال قليل للموارد، وStarvation</td></tr>
+    <tr><td>No Preemption</td><td>لو الطلب اترفض، حرّر كل اللي ماسكه وابدأ تاني لما تجمعهم</td><td>بس للموارد اللي حالتها تتحفظ (CPU, memory)</td></tr>
+    <tr><td>Circular Wait</td><td>رقّم الموارد واطلبها بترتيب تصاعدي</td><td>المبرمجين لازم يلتزموا بالترتيب</td></tr>
+  </table></div>
+  <div class="card">
+    <p>مثال الترتيب: tape = 1، disk = 5، printer = 12. ✅ tape ثم disk ثم printer. ❌ disk قبل tape.</p>
+    <pre class="code">// كل الـ threads: A قبل B دايماً
+lock (A) {
+    lock (B) { /* work */ }
+}
+// Circular wait بقى مستحيل</pre>
+  </div>
+  <div class="lab">
+    <span class="lab-title">🧪 تجربة ٣: ترتيب الـ Locks</span>
+    <div class="tabs" id="G-mode"></div>
+    <div class="regbox"><span class="lk t1">T1</span><span id="G-t1">-</span><span class="lk t2">T2</span><span id="G-t2">-</span></div>
+    <div class="regbox"><span>Lock A: <b id="G-la">free</b></span><span>Lock B: <b id="G-lb">free</b></span></div>
+    <div class="msg" id="G-lmsg">دوس الخطوة الجاية 👇</div>
+    <div class="row"><button class="btn hot" id="G-next">الخطوة اللي بعدها ▶</button><button class="btn alt" id="G-reset">↺ من الأول</button></div>
+  </div>
+</section>
+
+<section id="f-rec">
+  <h2>٥) Recovery من الـ Deadlock</h2>
+  <div class="card">
+    <p><b>١) Process Termination:</b> إما تقتل كل العمليات في الـ deadlock، أو واحدة واحدة لحد ما الـ cycle يتكسر. اختيار الضحية بيعتمد على: الأولوية، مدة التشغيل والمتبقي، الموارد المستخدمة والمطلوبة، عدد العمليات اللي هتتقتل، وهل interactive ولا batch.</p>
+    <p><b>٢) Resource Preemption:</b> ناخد مورد من process ونديه لغيرها. محتاجين نحل تلات حاجات: <b>Selecting a victim</b> (أقل تكلفة)، <b>Rollback</b> (نرجّعها لحالة آمنة ونعيد التشغيل)، <b>Starvation</b> (نفس الضحية تتكرر، فنحسب عدد مرات الـ rollback في التكلفة).</p>
+  </div>
+</section>
+
+<section id="f-sum">
+  <h2>ملخص سريع قبل الأسئلة</h2>
+  <div class="card"><ul>
+    <li>Deadlock يتطلب الأربع شروط مع بعض: Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait.</li>
+    <li>RAG: no cycle = no deadlock. Cycle + single instance = deadlock. Cycle + multiple instances = ممكن.</li>
+    <li>الطرق: Prevention, Avoidance, Detection &amp; Recovery, Ignore.</li>
+    <li>Circular wait يتكسر بترتيب الموارد (lock ordering).</li>
+    <li>Recovery: Process termination أو Resource preemption (victim, rollback, starvation).</li>
+  </ul></div>
+  <h3>قاموس سريع</h3>
+  <div class="gl">
+    <div><b>Deadlock</b> — المجموعة كلها واقفة للأبد.</div>
+    <div><b>Starvation</b> — واحدة بتتأخر بلا نهاية.</div>
+    <div><b>RAG</b> — رسم الموارد والعمليات.</div>
+    <div><b>Safe state</b> — فيه ترتيب تنتهي بيه كل العمليات.</div>
+    <div><b>Victim</b> — العملية المختارة للإيقاف أو السحب.</div>
+    <div><b>Rollback</b> — الرجوع لحالة سابقة آمنة.</div>
+    <div><b>Lock ordering</b> — ترتيب ثابت لأخد الـ locks.</div>
+    <div><b>Ostrich</b> — تجاهل المشكلة.</div>
+  </div>
+</section>
+<div class="row nextrow"><button class="btn" data-go="7:quiz">التالي: الكويز ←</button></div>
 </div>
 <div class="panel" data-t="quiz" hidden></div>
 <div class="panel" data-t="essay" hidden></div>
@@ -2158,9 +2637,574 @@ const ES4=[
   <div class="kw">كلمات مفتاحية: responsiveness – resource sharing – economy – scalability – multicore</div>`}
 ];
 
+/* ---------- Lecture 5 labs: scheduling ---------- */
+(function(){
+  const D=[{id:1,at:0,bt:8},{id:2,at:1,bt:4},{id:3,at:2,bt:9},{id:4,at:3,bt:5}];
+  const ALG=['FCFS','SJF','SRTF','RR'];
+  let cur=0;
+  function sim(alg,q){
+    const P=D.map(p=>({...p,rem:p.bt,first:-1,ct:0}));
+    let t=0,done=0,run=null,ql=0,ready=[],segs=[];
+    while(done<P.length&&t<500){
+      P.forEach(p=>{if(p.at===t)ready.push(p)});
+      if(run&&run.rem===0)run=null;
+      if(alg==='RR'){
+        if(run&&ql===0){ready.push(run);run=null}
+        if(!run&&ready.length){run=ready.shift();ql=q}
+      }else if(alg==='SRTF'){
+        const cand=ready.slice();if(run)cand.push(run);
+        if(cand.length){
+          cand.sort((a,b)=>a.rem-b.rem||a.at-b.at||a.id-b.id);
+          const best=cand[0];
+          if(best!==run){if(run)ready.push(run);ready.splice(ready.indexOf(best),1);run=best}
+        }
+      }else if(!run&&ready.length){
+        let pick=ready[0];
+        if(alg==='SJF')pick=ready.slice().sort((a,b)=>a.bt-b.bt||a.at-b.at||a.id-b.id)[0];
+        ready.splice(ready.indexOf(pick),1);run=pick;
+      }
+      if(!run){const l=segs[segs.length-1];if(l&&l.p===0)l.e++;else segs.push({p:0,s:t,e:t+1});t++;continue}
+      if(run.first<0)run.first=t;
+      run.rem--;if(alg==='RR')ql--;
+      const l=segs[segs.length-1];
+      if(l&&l.p===run.id)l.e++;else segs.push({p:run.id,s:t,e:t+1});
+      t++;
+      if(run.rem===0){run.ct=t;done++}
+    }
+    return{segs,P};
+  }
+  function show(i){
+    cur=i;
+    const box=$('#D-alg');
+    box.innerHTML=ALG.map((a,k)=>`<button class="btn ${k===i?'on':'alt'}" data-k="${k}">${a==='RR'?'Round Robin':a}</button>`).join('');
+    $('#D-qrow').hidden=ALG[i]!=='RR';
+    const alg=ALG[i],q=+$('#D-q').value,r=sim(alg,q);
+    $('#D-gantt').innerHTML=r.segs.map(s=>`<div class="gs ${s.p?'c'+s.p:'idle'}" style="width:${Math.max(26,(s.e-s.s)*26)}px"><b>${s.p?'P'+s.p:'idle'}</b></div>`).join('');
+    $('#D-tick').innerHTML=r.segs.map(s=>`<span style="width:${Math.max(26,(s.e-s.s)*26)}px">${s.s}</span>`).join('')+`<span>${r.segs[r.segs.length-1].e}</span>`;
+    let sum=0;
+    const rows=r.P.map(p=>{const tat=p.ct-p.at,wt=tat-p.bt,rt=p.first-p.at;sum+=wt;return`<tr><td>P${p.id}</td><td>${p.at}</td><td>${p.bt}</td><td>${p.ct}</td><td>${tat}</td><td>${wt}</td><td>${rt}</td></tr>`}).join('');
+    const avg=sum/r.P.length;
+    $('#D-tbl').innerHTML=`<tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th><th>RT</th></tr>${rows}<tr><td colspan="5"><b>Average WT</b></td><td colspan="2"><b>${avg.toFixed(2)} ms</b></td></tr>`;
+    const note={FCFS:'الأكبر في الانتظار هنا P4 لأنه استنى ورا الطويلين (Convoy).',SJF:'Non-preemptive: لما P1 بدأت كملت لآخرها، وبعدها اتختار الأقصر.',SRTF:'Preemptive: P2 سحبت الـ CPU من P1 لأن burst بتاعها أقصر من المتبقي. ده أقل متوسط.',RR:'كل process بتاخد q وبترجع آخر الطابور. الـ Response time بيتحسّن، لكن WT غالباً أطول من SRTF.'}[alg];
+    $('#D-msg').innerHTML=`متوسط الانتظار = <b>${avg.toFixed(2)} ms</b>. ${note}`;
+  }
+  $('#D-alg').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)show(+b.dataset.k)});
+  $('#D-q').onchange=()=>show(cur);
+  show(0);
+  function eff(){
+    const q=+$('#D-q2').value,s=+$('#D-s2').value,e=q/(q+s)*100;
+    $('#D-qv').textContent=q;$('#D-sv').textContent=s;
+    $('#D-eb').style.width=e+'%';
+    $('#D-emsg').innerHTML=`Efficiency = ${q}/(${q}+${s}) = <b class="en">${e.toFixed(1)}%</b> والضايع <b class="en">${(100-e).toFixed(1)}%</b> في الـ context switch. ${e>=85?'✅ ممتاز.':e>=60?'⚠️ مقبول.':'❌ الـ CPU بيضيع في التبديل أكتر من الشغل!'}`;
+  }
+  $('#D-q2').oninput=eff;$('#D-s2').oninput=eff;eff();
+})();
+
+/* ---------- Lecture 6 labs: race condition + semaphore ---------- */
+(function(){
+  const PI=['LOAD  reg1 ← count','ADD   reg1 = reg1 + 1','STORE count ← reg1'],CI=['LOAD  reg2 ← count','SUB   reg2 = reg2 - 1','STORE count ← reg2'];
+  let count,P,C,lock;
+  function reset(){count=5;P={pc:0,r:null};C={pc:0,r:null};lock=null;render($('#E-msg'),'دوس على خطوة 👆',true)}
+  function col(el,name,ins,T){el.innerHTML=`<h4>${name}</h4>`+ins.map((s,i)=>`<div class="${i<T.pc?'done':''} ${i===T.pc?'act':''}">${i===T.pc?'▶ ':'&nbsp;&nbsp;'}${s}</div>`).join('')}
+  function blocked(T,who){return $('#E-mx').checked&&T.pc===0&&lock&&lock!==who}
+  function render(m,txt,init){
+    col($('#E-p'),'Producer: count++',PI,P);col($('#E-c'),'Consumer: count--',CI,C);
+    $('#E-p').classList.toggle('act',P.pc<3);$('#E-c').classList.toggle('act',C.pc<3);
+    $('#E-cnt').textContent=count;$('#E-r1').textContent=P.r===null?'-':P.r;$('#E-r2').textContent=C.r===null?'-':C.r;
+    $('#E-bp').disabled=P.pc>=3||blocked(P,'P');$('#E-bc').disabled=C.pc>=3||blocked(C,'C');
+    let msg=txt;
+    if(P.pc>=3&&C.pc>=3&&!init)msg=count===5?'✅ النتيجة 5 (صح). كل عملية خلّصت read-modify-write كاملة من غير تداخل.':`❌ <b>Race condition!</b> النتيجة ${count} بدل 5. اتكتب فوق تحديث الطرف التاني. فعّل الـ Mutex وجرّب تاني.`;
+    else if((blocked(P,'P')||blocked(C,'C'))&&!init)msg+=' 🔒 الطرف التاني مستني الـ lock.';
+    m.innerHTML=msg;
+  }
+  function step(T,who,I){
+    if(T.pc>=3)return;
+    if($('#E-mx').checked&&T.pc===0){if(lock&&lock!==who)return;lock=who}
+    const d=who==='P'?1:-1;let t;
+    if(T.pc===0){T.r=count;t=`${who==='P'?'Producer':'Consumer'} قرا count = ${count}`}
+    else if(T.pc===1){T.r+=d;t=`الـ register بقى ${T.r} (لسه محدّش كتبه في count)`}
+    else{count=T.r;t=`${who==='P'?'Producer':'Consumer'} كتب count = ${count}`;if(lock===who){lock=null;t+=' وحرّر الـ lock 🔓'}}
+    T.pc++;render($('#E-msg'),t);
+  }
+  $('#E-bp').onclick=()=>step(P,'P');$('#E-bc').onclick=()=>step(C,'C');
+  $('#E-br').onclick=reset;$('#E-mx').onchange=reset;reset();
+
+  let S,st,q;
+  const lab={idle:'idle',in:'in C.S.',bl:'blocked'};
+  function sr(txt){
+    $('#F-s').textContent=S;$('#F-q').textContent='['+q.join(', ')+']';
+    ['a','b'].forEach(k=>{const e=$('#F-'+k);e.textContent=lab[st[k]];e.className='stt '+(st[k]==='in'?'in':st[k]==='bl'?'bl':'')});
+    $('#F-msg').innerHTML=txt;
+  }
+  function fr(){S=1;st={a:'idle',b:'idle'};q=[];sr('جرّب 👆')}
+  function w(k){
+    const N=k.toUpperCase();
+    if(st[k]!=='idle'){sr(`${N} مش ممكن تعمل wait وهي أصلاً ${st[k]==='in'?'جوه الـ C.S.':'مستنية'}.`);return}
+    if(S===1){S=0;st[k]='in';sr(`${N}: S كانت 1 ← بقت 0 و${N} دخلت الـ critical section ✅`)}
+    else{st[k]='bl';q.push(k.toUpperCase());sr(`${N}: S = 0 ← ${N} اتعمل لها <b>Block</b> ودخلت الـ queue ⏳`)}
+  }
+  function sg(k){
+    const N=k.toUpperCase();
+    if(st[k]!=='in'){sr(`${N} مش ماسكة القفل، فمينفعش تعمل signal.`);return}
+    st[k]='idle';
+    if(q.length){const y=q.shift();st[y.toLowerCase()]='in';sr(`${N} عملت signal ← اتصحّت ${y} ودخلت الـ C.S. (S فضلت 0 لأن القفل اتسلّم مباشرة) 🔔`)}
+    else{S=1;sr(`${N} عملت signal ← مفيش مستنيين، فـ S رجعت 1 🔓`)}
+  }
+  $('#F-aw').onclick=()=>w('a');$('#F-bw').onclick=()=>w('b');$('#F-as').onclick=()=>sg('a');$('#F-bs').onclick=()=>sg('b');$('#F-r').onclick=fr;fr();
+})();
+
+/* ---------- Lecture 7 labs: Coffman, RAG quiz, lock ordering ---------- */
+(function(){
+  const C=[
+    ['Mutual Exclusion','المورد non-sharable (زي الطابعة)','اعمل المورد Sharable (مثل read-only files)'],
+    ['Hold and Wait','عملية ماسكة مورد وبتطلب غيره','اطلب كل الموارد مرة واحدة قبل البدء'],
+    ['No Preemption','المورد مبيتسحبش بالقوة','لو الطلب اترفض، حرّر اللي ماسكه'],
+    ['Circular Wait','دايرة انتظار','رقّم الموارد واطلبها بالترتيب']
+  ];
+  const box=$('#G-c');
+  box.innerHTML=C.map((c,i)=>`<label class="cf"><input type="checkbox" checked data-i="${i}"><span><b>${c[0]}</b><br><small class="muted">${c[1]}</small></span></label>`).join('');
+  function upd(){
+    const on=[...box.querySelectorAll('input')].map(x=>x.checked);
+    box.querySelectorAll('.cf').forEach((l,i)=>l.classList.toggle('off',!on[i]));
+    const v=$('#G-v'),off=C.filter((c,i)=>!on[i]);
+    if(on.every(Boolean)){v.className='verdict bad';v.innerHTML='⛔ الأربع شروط متحققين ← الـ Deadlock <b>ممكن</b> يحصل.'}
+    else{v.className='verdict good';v.innerHTML='✅ الـ Deadlock <b>مستحيل</b> لأنك كسرت: '+off.map(c=>`<b class="en">${c[0]}</b> (${c[2]})`).join(' و ')}
+  }
+  box.addEventListener('change',upd);upd();
+
+  const SC=[
+    ['P1 ماسكة R2 وطالبة R1. P2 ماسكة R1 وR2 وطالبة R3. P3 ماسكة R3. (مفيش طلب من P3).',0,'مفيش cycle ← مفيش deadlock. P3 هتخلّص وتحرّر R3 ثم P2 ثم P1.'],
+    ['R1 وR2 كل واحد له instance واحد. P1 ماسكة R1 وطالبة R2. P2 ماسكة R2 وطالبة R1.',1,'Cycle (P1,R2,P2,R1) وكل مورد له instance واحد ← Deadlock أكيد.'],
+    ['R1 له instancesين (P2 وP3 ماسكينهم). R2 له instancesين (P1 وP4 ماسكينهم). P1 طالبة R1 وP3 طالبة R2.',2,'فيه cycle لكن P2 وP4 مش مستنيين، هيخلّصوا ويحرّروا ← مفيش deadlock.'],
+    ['R1 وR2: R2 له instancesين (واحد ماسكه P2 والتاني فاضي). P1 ماسكة R1 وطالبة R2. P2 طالبة R1.',2,'فيه cycle في الرسم، لكن P1 تقدر تاخد الـ instance الفاضي من R2، تخلّص وتحرّر R1 فتكمّل P2 ← مفيش deadlock.']
+  ];
+  const OP=['No cycle ⇒ no deadlock','Cycle + single instances ⇒ DEADLOCK','Cycle but NO deadlock (multiple instances)'];
+  let k=0;
+  function q(){
+    const s=SC[k];
+    $('#G-q').innerHTML=`<p><b>سيناريو ${k+1} من ${SC.length}:</b> ${s[0]}</p><div class="sm-opts">${OP.map((o,i)=>`<button class="btn alt" data-i="${i}">${o}</button>`).join('')}</div><div class="msg" id="G-qm">اختار 👆</div><div class="row"><button class="btn alt" id="G-qn">السيناريو اللي بعده ▶</button></div>`;
+  }
+  $('#G-q').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-i]');
+    if(b){const ok=+b.dataset.i===SC[k][1];b.className='btn '+(ok?'right':'wrong');$('#G-qm').innerHTML=(ok?'✅ صح. ':'❌ لأ. ')+SC[k][2]}
+    if(e.target.id==='G-qn'){k=(k+1)%SC.length;q()}
+  });
+  q();
+
+  const FR={
+    opp:[
+      ['-','-','free','free','T1 هتاخد A ثم B. T2 هتاخد B ثم A (ترتيب مختلف!).'],
+      ['holds A','-','T1','free','T1: lock(A) ✅'],
+      ['holds A','holds B','T1','T2','T2: lock(B) ✅'],
+      ['holds A, wants B ⏳','holds B','T1','T2','T1: lock(B) ← B ماسكها T2، فـ T1 بتستنى.'],
+      ['holds A, wants B ⏳','holds B, wants A ⏳','T1','T2','T2: lock(A) ← A ماسكها T1. <b>Circular wait ← DEADLOCK 💀</b>',1]
+    ],
+    ord:[
+      ['-','-','free','free','الاتنين هيطلبوا A قبل B دايماً.'],
+      ['holds A','-','T1','free','T1: lock(A) ✅'],
+      ['holds A','wants A ⏳ (ماسكة حاجة؟ لأ)','T1','free','T2: lock(A) ← بتستنى، بس <b>مش ماسكة أي حاجة</b> فمفيش دايرة.'],
+      ['holds A, B','wants A ⏳','T1','T1','T1: lock(B) ✅'],
+      ['done 🏁','holds A','T2','free','T1 خلّصت وحرّرت B وA. T2 صحيت وخدت A ✅'],
+      ['done 🏁','holds A, B','T2','T2','T2: lock(B) ✅'],
+      ['done 🏁','done 🏁','free','free','الاتنين خلّصوا. مفيش deadlock لأن Circular wait اتكسر ✅']
+    ]
+  };
+  let mode='opp',i=0;
+  function mr(){
+    $('#G-mode').innerHTML=`<button class="btn ${mode==='opp'?'on':'alt'}" data-m="opp">ترتيب متعاكس (A,B) و(B,A)</button><button class="btn ${mode==='ord'?'on':'alt'}" data-m="ord">نفس الترتيب (A,B) للاتنين</button>`;
+    const f=FR[mode][i];
+    $('#G-t1').textContent=f[0];$('#G-t2').textContent=f[1];$('#G-la').textContent=f[2];$('#G-lb').textContent=f[3];
+    $('#G-lmsg').innerHTML=f[4];$('#G-next').disabled=i>=FR[mode].length-1;
+  }
+  $('#G-mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=b.dataset.m;i=0;mr()}});
+  $('#G-next').onclick=()=>{i++;mr()};$('#G-reset').onclick=()=>{i=0;mr()};mr();
+})();
+
+
+/* ---------- Questions: lectures 5-7 ---------- */
+const QS5=[
+ {q:"Which component chooses the next process from the Ready Queue?",o:["The CPU scheduler","The dispatcher","The interrupt vector","The device driver"],a:0,
+  e:`الـ <b>Scheduler</b> هو المخ اللي بيختار. الـ Dispatcher بينفّذ التسليم بعد القرار.`},
+ {q:"Which one is NOT a core function of the dispatcher?",o:["Choosing the process with the shortest burst","Context switching","Switching to user mode","Jumping to the proper location in the user program"],a:0,
+  e:`وظايف الـ Dispatcher التلاتة: context switch، التحويل لـ user mode، والقفز لمكان الـ PC. <b>الاختيار</b> شغل الـ Scheduler.`},
+ {q:"What is dispatch latency?",o:["The time the dispatcher needs to stop one process and start another","The time a process waits in the ready queue","The time between submission and the first response","The length of one CPU burst"],a:0,
+  e:`Dispatch latency = زمن التبديل بين عمليتين (وقت ضايع). مدة الانتظار في الطابور اسمها Waiting time.`},
+ {q:"Which transition does NOT exist in the process state diagram?",o:["Ready → Waiting","Ready → Running","Running → Waiting","Waiting → Ready"],a:0,
+  e:`العملية الـ Ready مش شغالة على الـ CPU فمش هتطلب I/O. الطلب بيحصل وهي Running ← Waiting.`},
+ {q:"Which process type has many very short CPU bursts?",o:["I/O-bound","CPU-bound","Batch only","Real-time only"],a:0,
+  e:`الـ I/O-bound (زي المحررات والـ GUI) bursts قصيرة كتير. الـ CPU-bound عكسها: bursts قليلة وطويلة.`},
+ {q:"Which criterion measures the total time from submission to completion?",o:["Turnaround time","Waiting time","Response time","Throughput"],a:0,
+  e:`Turnaround = CT − AT. الـ Waiting هو الوقت في الـ ready queue بس، والـ Response لحد أول رد.`},
+ {q:"Which pair of criteria should be MAXIMIZED?",o:["CPU utilization and throughput","Turnaround and waiting time","Response and waiting time","Throughput and turnaround time"],a:0,
+  e:`بنعظّم CPU utilization وthroughput، وبنقلّل turnaround وwaiting وresponse.`},
+ {q:"How is waiting time calculated for a process?",o:["Turnaround time − Burst time","Completion time − Arrival time","First CPU time − Arrival time","Burst time − Arrival time"],a:0,
+  e:`WT = TAT − BT. الاختيار التاني هو TAT نفسه، والتالت هو Response time.`},
+ {q:"FCFS is managed with a FIFO queue and is:",o:["Non-preemptive","Preemptive","Preemptive only with aging","Priority-based"],a:0,
+  e:`FCFS بتكمّل لآخرها ومحدّش بياخد منها الـ CPU. زي الطابور في السوبر ماركت.`},
+ {q:"Which algorithm gives the minimum average waiting time?",o:["SJF / SRTF","FCFS","Round Robin","MLQ"],a:0,
+  e:`SJF/SRTF هو الـ <b>Optimal</b> في متوسط الانتظار، لكن بيحتاج معرفة طول الـ burst وبيجوّع الطويلة.`},
+ {q:"What problem does aging solve?",o:["Starvation of low-priority processes","The convoy effect","High dispatch latency","Race conditions"],a:0,
+  e:`Aging بيرفع أولوية اللي مستنية من زمان (مثلاً ننقص رقمها 1 كل 15 دقيقة) فمحدّش يتجوّع.`},
+ {q:"In priority scheduling (as in the lecture), which process has the HIGHEST priority?",o:["The one with the smallest priority number","The one with the largest priority number","The one that arrived last","The one with the longest burst"],a:0,
+  e:`في المحاضرة: <b>أصغر رقم = أعلى أولوية</b>.`},
+ {q:"If the time quantum of Round Robin becomes extremely large, RR behaves like:",o:["FCFS","SJF","Priority scheduling","MLFQ"],a:0,
+  e:`لو q أكبر من أي burst، كل process هتخلص في دورها من غير ما تتقاطع ← FCFS.`},
+ {q:"With q = 10 ms and context-switch time s = 1 ms, the RR CPU efficiency is about:",o:["90.9%","50%","10%","100%"],a:0,
+  e:`Efficiency = q/(q+s) = 10/11 ≈ 90.9%.`},
+ {q:"In MLFQ, where is a brand-new process placed?",o:["In the highest-priority queue (Q0)","In the lowest-priority queue","In a random queue","In the queue that matches its burst length"],a:0,
+  e:`أي process جديدة بتبدأ في <b>Q0</b>، وبتنزل لو استهلكت الـ quantum كله.`},
+ {q:"Which scheduling design uses separate queues with a FIXED assignment of each process (used in embedded and real-time systems)?",o:["Multilevel Queue (MLQ)","Multilevel Feedback Queue (MLFQ)","SRTF","FCFS"],a:0,
+  e:`MLQ بتثبّت العملية في طابورها. MLFQ هي اللي بتنقلها حسب سلوكها.`},
+ {q:"A CPU-bound job arrives first and runs for a very long time; many short jobs arrive right after it. Which algorithm suffers most from this?",o:["FCFS","SRTF","Round Robin","Preemptive priority"],a:0,
+  e:`ده الـ <b>Convoy effect</b>: القصيرة بتستنى ورا الطويلة في FCFS. باقي الخوارزميات بتقدر تقاطع أو تدّي كل واحدة دور.`},
+ {q:"A time-sharing system with many users editing documents should mainly optimize:",o:["Response time","Throughput only","Turnaround of the longest job","Idle CPU time"],a:0,
+  e:`الأنظمة التفاعلية المستخدم فيها مستني رد سريع ← <b>Response time</b>. الـ Batch هو اللي بيهتم بالـ throughput.`},
+ {q:"Why is SJF hard to implement exactly in a real general-purpose scheduler?",o:["The length of the next CPU burst is not known in advance","It needs a very large Gantt chart","It cannot run more than 3 processes","It requires a quantum"],a:0,
+  e:`محدّش يعرف طول الـ burst الجاي، فبنعتمد على <b>تقدير</b> من التاريخ السابق.`,h:true},
+ {q:"How can SRTF cause starvation?",o:["Short jobs keep arriving and the long job never gets the CPU","The quantum is too small","The dispatcher is slow","Two processes wait for each other"],a:0,
+  e:`طول ما بتيجي عمليات أقصر من المتبقي للطويلة، الطويلة بتفضل تتأجّل. (الانتظار المتبادل ده Deadlock، موضوع تاني).`,h:true},
+ {q:"In RR with q = 1 ms and a context-switch time of 1 ms, what fraction of CPU time is wasted?",o:["50%","10%","1%","0%"],a:0,
+  e:`Efficiency = 1/(1+1) = 50%، يعني نص الوقت ضايع في التبديل.`},
+ {q:"FCFS with all arrivals at 0 and bursts P1 = 24, P2 = 3, P3 = 3 (order P1, P2, P3). The average waiting time is:",o:["17 ms","3 ms","13 ms","27 ms"],a:0,
+  e:`WT: P1=0، P2=24، P3=27 ← (0+24+27)/3 = <b>17</b>.`},
+ {q:"Same processes (P1 = 24, P2 = 3, P3 = 3) but the FCFS order is P2, P3, P1. The average waiting time becomes:",o:["3 ms","17 ms","9 ms","6 ms"],a:0,
+  e:`WT: P2=0، P3=3، P1=6 ← (0+3+6)/3 = <b>3</b>. نفس العمليات ومتوسط مختلف تماماً: ده معنى الـ Convoy.`},
+ {q:"A process has AT = 2, BT = 5 and finishes at CT = 12. What is its waiting time?",o:["5 ms","10 ms","7 ms","3 ms"],a:0,
+  e:`TAT = 12−2 = 10، WT = TAT − BT = 10−5 = <b>5</b>.`},
+ {q:"A process arrives at time 3 and gets the CPU for the first time at time 9. Its response time is:",o:["6 ms","9 ms","3 ms","12 ms"],a:0,
+  e:`RT = أول CPU − AT = 9 − 3 = <b>6</b>.`},
+ {q:"RR with q = 2 ms. P1 = 4 ms and P2 = 2 ms, both arrive at 0. The average waiting time is:",o:["2 ms","3 ms","4 ms","1 ms"],a:0,
+  e:`الشارت: P1(0-2) P2(2-4) P1(4-6). WT(P1) = 6−4 = 2، WT(P2) = 4−2 = 2 ← المتوسط <b>2</b>.`,h:true},
+ {q:"Non-preemptive SJF: P1(AT 0, BT 6), P2(2, 8), P3(4, 7), P4(5, 3). The average waiting time is:",o:["5 ms","6.5 ms","7.75 ms","4 ms"],a:0,
+  e:`الترتيب P1,P4,P3,P2 ← WT: 0 و1 و5 و14 ← المتوسط (0+1+5+14)/4 = <b>5</b>.`,h:true},
+ {q:"An interactive process that always blocks for I/O before using its whole quantum will tend to stay in which MLFQ queue?",o:["A high-priority queue (Q0)","The lowest queue","It leaves the system","It alternates randomly"],a:0,
+  e:`الـ demote بيحصل لما تستهلك الـ quantum كله. اللي بتسيب الـ CPU بدري (I/O-bound) بتفضل في الطوابير العليا.`,h:true},
+ {q:"Why do preemptive kernels need locks to protect shared kernel data?",o:["A process can be preempted in the middle of updating shared data","Because non-preemptive kernels do not have data","Because preemption removes the dispatcher","Because the quantum is shared"],a:0,
+  e:`لو اتقاطعت العملية في نص تحديث بيانات مشتركة، عملية تانية ممكن تشوف حالة نص-محدّثة. ده ربط مباشر بالـ Race Condition (محاضرة 6).`,h:true},
+ {q:"In the MLFQ slide example (Q0: RR q=8, Q1: RR q=16, Q2: FCFS; P1 arrives at 0 with BT=35; P2 arrives at 10 with BT=4), P1 finally finishes at:",o:["39 ms","35 ms","28 ms","43 ms"],a:0,
+  e:`P1 في Q0 (0-8)، ثم Q1 (8-10) واتقاطعت بوصول P2، P2 في Q0 (10-14)، P1 كمّلت Q1 (14-28) بباقي الـ quantum، ثم Q2 (28-39). الإجمالي 35 + 4 = 39.`,h:true},
+ {q:"Which statement about Round Robin is TRUE?",o:["It gives the best response time for interactive systems but has context-switch overhead","It guarantees the minimum average waiting time","It is non-preemptive","It starves long jobs"],a:0,
+  e:`RR أحسن response time للتفاعلي، وبتدفع ده من overhead التبديل. وهي Preemptive ومفيهاش Starvation.`}
+];
+const ES5=[
+ {q:"Q1. Differentiate between the CPU scheduler and the dispatcher. List the four points at which scheduling decisions may be made, and compare preemptive and non-preemptive scheduling.",
+  a:`<p><b>Scheduler:</b> بيختار process من الـ Ready Queue (القرار). <b>Dispatcher:</b> بيدّي الـ CPU فعلاً للمختارة، ووظايفه: context switch (حفظ وتحميل الـ PCB)، التحويل لـ user mode، والقفز لمكان الـ PC. الزمن بتاعه = <b>dispatch latency</b>.</p>
+  <p><b>نقاط القرار:</b> 1) Running ← Waiting 2) Running ← Ready 3) Waiting ← Ready 4) Termination. لو القرار بيحصل في 1 و4 بس ← non-preemptive.</p>
+  <div class="tw"><table class="tbl"><tr><th>الجانب</th><th>Non-preemptive</th><th>Preemptive</th></tr>
+  <tr><td>التحكم</td><td>العملية تكمّل لحد ما تخلص أو تستنى</td><td>الـ OS يسحب الـ CPU</td></tr>
+  <tr><td>الاستجابة</td><td>ضعيفة للتفاعلي</td><td>ممتازة</td></tr>
+  <tr><td>Overhead</td><td>قليل</td><td>أعلى</td></tr>
+  <tr><td>البيانات المشتركة</td><td>أأمن</td><td>تحتاج locks</td></tr>
+  <tr><td>أمثلة</td><td>MS-DOS</td><td>Windows 10/11, Linux, macOS</td></tr></table></div>
+  <div class="kw">كلمات مفتاحية: ready queue – context switch – user mode – PC – dispatch latency – preemption</div>`},
+ {q:"Q2. List the five scheduling criteria and state which should be maximized and which minimized. Why can't we optimize all of them at once? Give an example of a system that prefers response time and one that prefers throughput.",
+  a:`<ul><li><b>CPU utilization:</b> نسبة انشغال الـ CPU (عظّم).</li><li><b>Throughput:</b> عدد العمليات المنتهية في الوحدة (عظّم).</li><li><b>Turnaround:</b> من التسليم للانتهاء (قلّل).</li><li><b>Waiting:</b> الوقت في الـ ready queue (قلّل).</li><li><b>Response:</b> من التسليم لأول رد (قلّل).</li></ul>
+  <p><b>التعارض:</b> مثلاً RR بتحسّن Response لكن بتزوّد context switches فبتقلّل الـ throughput والـ utilization. SJF بتحسّن WT لكن بتأجّل الطويلة.</p>
+  <p><b>أمثلة:</b> نظام تفاعلي (Desktop/Time-sharing) ← Response time. نظام Batch (مرتبات بالليل) ← Throughput.</p>
+  <div class="kw">كلمات مفتاحية: maximize vs minimize – trade-off – interactive vs batch</div>`},
+ {q:"Q3. (Problem) Processes: P1(AT 0, BT 7), P2(AT 2, BT 4), P3(AT 4, BT 1), P4(AT 5, BT 4). Draw the Gantt chart and compute the average waiting time for: (a) FCFS, (b) non-preemptive SJF, (c) SRTF.",
+  a:`<p><b>(a) FCFS:</b> P1(0-7) P2(7-11) P3(11-12) P4(12-16). WT: P1=0، P2=5، P3=7، P4=7 ← <b>19/4 = 4.75</b>.</p>
+  <p><b>(b) SJF:</b> P1(0-7)، وعند 7 الجاهزين P2(4) وP3(1) وP4(4) فيتختار P3. الشارت: P1(0-7) P3(7-8) P2(8-12) P4(12-16). WT: P1=0، P3=3، P2=6، P4=7 ← <b>16/4 = 4.0</b>.</p>
+  <p><b>(c) SRTF:</b> P1(0-2) P2(2-4) P3(4-5) P2(5-7) P4(7-11) P1(11-16). WT: P1=16−0−7=9، P2=7−2−4=1، P3=5−4−1=0، P4=11−5−4=2 ← <b>12/4 = 3.0</b>.</p>
+  <p>الخلاصة: SRTF &lt; SJF &lt; FCFS في متوسط الانتظار، وده متوقع لأن SJF/SRTF Optimal.</p>
+  <div class="kw">كلمات مفتاحية: Gantt – WT = TAT − BT – shortest remaining – preemption</div>`},
+ {q:"Q4. (Problem) Round Robin with quantum = 3 ms. P1 = 5 ms, P2 = 3 ms, P3 = 8 ms (all arrive at 0). Draw the Gantt chart, then compute turnaround time and waiting time for each process and the averages.",
+  a:`<p><b>Gantt:</b> P1(0-3) P2(3-6) P3(6-9) P1(9-11) P3(11-14) P3(14-16).</p>
+  <div class="tw"><table class="tbl"><tr><th>Process</th><th>CT</th><th>TAT</th><th>WT</th><th>RT</th></tr>
+  <tr><td>P1</td><td>11</td><td>11</td><td>6</td><td>0</td></tr>
+  <tr><td>P2</td><td>6</td><td>6</td><td>3</td><td>3</td></tr>
+  <tr><td>P3</td><td>16</td><td>16</td><td>8</td><td>6</td></tr></table></div>
+  <p>متوسط WT = (6+3+8)/3 ≈ <b>5.67</b>. متوسط TAT = 33/3 = <b>11</b>.</p>
+  <div class="kw">كلمات مفتاحية: circular FIFO queue – quantum – remaining burst – back of the queue</div>`},
+ {q:"Q5. (Problem) Preemptive priority scheduling (smallest number = highest priority): P1(AT 0, BT 5, prio 3), P2(AT 1, BT 3, prio 1), P3(AT 2, BT 2, prio 2). Draw the Gantt chart and compute WT and RT. Then recompute the average WT if the algorithm were non-preemptive.",
+  a:`<p><b>Preemptive:</b> P1(0-1) ← يوصل P2 (أولوية أعلى) فيسحب ← P2(1-4) ← P3(4-6) (أولوية 2 أعلى من 3) ← P1(6-10).</p>
+  <div class="tw"><table class="tbl"><tr><th>Process</th><th>CT</th><th>TAT</th><th>WT</th><th>RT</th></tr>
+  <tr><td>P1</td><td>10</td><td>10</td><td>5</td><td>0</td></tr>
+  <tr><td>P2</td><td>4</td><td>3</td><td>0</td><td>0</td></tr>
+  <tr><td>P3</td><td>6</td><td>4</td><td>2</td><td>2</td></tr></table></div>
+  <p>متوسط WT = 7/3 ≈ <b>2.33</b>.</p>
+  <p><b>Non-preemptive:</b> P1(0-5) P2(5-8) P3(8-10). WT: P1=0، P2=4، P3=6 ← <b>10/3 ≈ 3.33</b>. الـ preemption حسّنت وقت العملية عالية الأولوية.</p>
+  <div class="kw">كلمات مفتاحية: smallest number = highest – preempt on arrival – compare with non-preemptive</div>`},
+ {q:"Q6. Explain the effect of the time quantum on Round Robin. Using efficiency = q/(q+s) with s = 1 ms, compute the efficiency for q = 1, 2, 4, 10 and 20 ms and discuss how to choose q.",
+  a:`<ul><li><b>q → ∞:</b> RR تتحول لـ FCFS (convoy وresponse وحش).</li><li><b>q صغير جداً:</b> context switches كتير فالـ overhead بياكل الـ CPU.</li></ul>
+  <div class="tw"><table class="tbl"><tr><th>q</th><th>q/(q+1)</th></tr>
+  <tr><td>1 ms</td><td>50%</td></tr><tr><td>2 ms</td><td>66.7%</td></tr><tr><td>4 ms</td><td>80%</td></tr><tr><td>10 ms</td><td>90.9%</td></tr><tr><td>20 ms</td><td>95.2%</td></tr></table></div>
+  <p><b>الاختيار:</b> q يكون كبير بما يكفي (الأغلبية الساحقة من الـ bursts تخلص في quantum واحد) وصغير بما يكفي لـ response سريع. المحاضرة بتقول 10–100 ms.</p>
+  <div class="kw">كلمات مفتاحية: overhead – FCFS limit – efficiency – 10–100 ms – trade-off</div>`},
+ {q:"Q7. What are the convoy effect and starvation? In which algorithms do they appear, and how can each be reduced? Use the FCFS example (P1=21, P2=3, P3=6, P4=2) to show the effect of order.",
+  a:`<p><b>Convoy effect (FCFS):</b> عمليات قصيرة بتستنى ورا عملية طويلة. بترتيب P1,P2,P3,P4 الـ WT = 0 و21 و24 و30 ← متوسط <b>18.75</b>. بترتيب P4,P2,P3,P1 الـ WT = 0 و2 و5 و11 ← متوسط <b>4.5</b>. نفس العمليات، والترتيب عمل الفرق. التخفيف: SJF أو RR.</p>
+  <p><b>Starvation (SJF/SRTF وPriority):</b> عملية طويلة أو أولويتها واطية ممكن متاخدش الـ CPU لو بتيجي عمليات أقصر/أهم باستمرار. الحل: <b>Aging</b> (رفع أولوية اللي مستنية، مثلاً −1 كل 15 دقيقة).</p>
+  <div class="kw">كلمات مفتاحية: convoy – 18.75 vs 4.5 – starvation – aging</div>`},
+ {q:"Q8. (Problem) MLFQ with Q0: RR q=4, Q1: RR q=8, Q2: FCFS. P1 arrives at 0 with BT=20 and P2 arrives at 5 with BT=3. Follow the MLFQ rules, draw the Gantt chart (with queue names) and find the waiting time of both processes.",
+  a:`<ul><li>P1 في Q0 من 0 لـ 4: استهلكت الـ quantum كله ← <b>تنزل لـ Q1</b> (متبقي 16).</li>
+  <li>P1 في Q1 من 4 لـ 5، وعند 5 بتوصل P2 في Q0 (أعلى) ← P1 اتقاطعت بعد ما استهلكت 1 من 8، <b>بتفضل في Q1</b> وباقي الـ quantum = 7.</li>
+  <li>P2 في Q0 من 5 لـ 8 وبتخلص (3 &lt; 4).</li>
+  <li>P1 في Q1 من 8 لـ 15 (7 وحدات = باقي الـ quantum) ← استهلكته ← <b>تنزل لـ Q2</b> (متبقي 20−4−8 = 8).</li>
+  <li>P1 في Q2 (FCFS) من 15 لـ 23.</li></ul>
+  <p><b>Gantt:</b> P1(Q0) 0-4 | P1(Q1) 4-5 | P2(Q0) 5-8 | P1(Q1) 8-15 | P1(Q2) 15-23.</p>
+  <p><b>WT:</b> P1 = 23−0−20 = <b>3</b>. P2 = 8−5−3 = <b>0</b>.</p>
+  <div class="kw">كلمات مفتاحية: start at Q0 – demote after full quantum – preempted keeps queue and remaining quantum – lower queue only if upper is empty</div>`},
+ {q:"Q9. Choose the most suitable scheduling approach for each system and justify: (a) a smartphone UI, (b) an overnight payroll batch, (c) an embedded real-time controller with fixed task classes. Then mention two situations where an algorithm degenerates into FCFS.",
+  a:`<ul><li><b>(a) Smartphone UI:</b> Preemptive Round Robin أو MLFQ، لأن المهم Response time، وMLFQ بتفضّل العمليات التفاعلية القصيرة.</li>
+  <li><b>(b) Payroll batch:</b> FCFS أو SJF (non-preemptive)، لأن المهم الـ throughput وقلة الـ overhead ومفيش تفاعل.</li>
+  <li><b>(c) Embedded real-time:</b> MLQ (أو priority ثابتة) لأن العمليات مصنّفة وطوابيرها ثابتة، والأهم تنبؤ بالتوقيت.</li></ul>
+  <p><b>التحول لـ FCFS:</b> (1) Round Robin لما q → ∞. (2) Priority لما الأولوية = وقت الوصول.</p>
+  <div class="kw">كلمات مفتاحية: response vs throughput – MLFQ – MLQ fixed assignment – degenerate to FCFS</div>`}
+];
+
+const QS6=[
+ {q:"What is a race condition?",o:["Several processes access and change the same data concurrently and the result depends on the order of access","A process that runs faster than all others","Two processes waiting for each other forever","A scheduling algorithm that favors short jobs"],a:0,
+  e:`Race condition = وصول متزامن لبيانات مشتركة والنتيجة بتتحدد بالترتيب. (الانتظار المتبادل للأبد ده Deadlock).`},
+ {q:"Which of these is NOT one of the three key elements of a race condition?",o:["A very large amount of memory","Shared data","Concurrent access","The order of execution affects the result"],a:0,
+  e:`العناصر التلاتة: shared data + concurrent access + الترتيب بيغيّر النتيجة. حجم الذاكرة ملوش علاقة.`},
+ {q:"Why is count++ NOT atomic?",o:["It is made of three steps: load, add, store","It is a single hardware instruction","It only works on integers","It needs the kernel mode bit"],a:0,
+  e:`count++ = LOAD ثم ADD ثم STORE. الخطوات دي ممكن تتداخل مع خطوات count-- فيضيع تحديث.`},
+ {q:"In the lecture timeline, count starts at 5, then the Producer and Consumer interleave as shown. What is the final value of count?",o:["4","5","6","0"],a:0,
+  e:`المنتج كتب 6 وبعده المستهلك كتب 4 (من reg2 اللي قراها قبل كده) ← النتيجة <b>4</b> بدل 5.`},
+ {q:"What is a critical section?",o:["Code that accesses shared data","The most important function in a program","Memory reserved for the kernel","A section that must run in kernel mode"],a:0,
+  e:`الـ Critical section هي الكود اللي بيلمس بيانات مشتركة ولازم يتحمى.`},
+ {q:"What is the correct order of the sections in the general structure of a process?",o:["Entry, critical, exit, remainder","Critical, entry, remainder, exit","Remainder, critical, entry, exit","Entry, remainder, critical, exit"],a:0,
+  e:`الترتيب: Entry ← Critical ← Exit ← Remainder (وبعدين الدورة تتكرر).`},
+ {q:"Which set contains the three requirements for a valid critical-section solution?",o:["Mutual exclusion, progress, bounded waiting","Mutual exclusion, hold and wait, circular wait","Atomicity, speed, fairness","Progress, preemption, aging"],a:0,
+  e:`الشروط التلاتة: Mutual Exclusion, Progress, Bounded Waiting. (Hold and wait وcircular wait من شروط الـ Deadlock).`},
+ {q:"What does the bounded waiting requirement guarantee?",o:["A limit on how many times others can enter before a waiting process gets in","That the critical section is always free","That only one process exists","That no process is ever blocked"],a:0,
+  e:`Bounded waiting = في حد أقصى لعدد مرات دخول الآخرين قبل دورك، يعني مفيش Starvation.`},
+ {q:"What does acquire() do in a mutex lock?",o:["Waits if the lock is not available, then takes it","Releases the lock","Creates a new process","Increments a counting semaphore"],a:0,
+  e:`acquire() بتستنى لو القفل مش متاح وبعدين بتمسكه. release() هي اللي بتحرّره.`},
+ {q:"Why must acquire() and release() themselves be atomic?",o:["Otherwise two threads may pass the while loop together and both enter","To make the lock faster","To avoid using memory","Because they are system calls"],a:0,
+  e:`لو الاتنين عدّوا الـ <code>while (!available)</code> مع بعض قبل ما حد يكتب <code>available = false</code> هيدخلوا الاتنين.`},
+ {q:"A spinlock is a mutex that:",o:["Busy-waits instead of giving up the CPU","Blocks the thread and switches context","Counts up to N","Only works on single-core CPUs"],a:0,
+  e:`الـ Spinlock بيلف في مكانه (busy waiting) بدل ما يسيب الـ CPU.`},
+ {q:"According to the rule of thumb in the lecture, a spinlock is appropriate if the lock is held for less than:",o:["Two context switches","One second","One page fault","The time quantum of the scheduler"],a:0,
+  e:`لو القفل هيتمسك أقل من وقت context switchين، اللف أرخص من التبديل.`},
+ {q:"In a semaphore, wait() is also called:",o:["P","V","S","Q"],a:0,
+  e:`wait = <b>P</b> (تنقيص أو استنى)، وsignal = <b>V</b> (زوّد وصحّي مستني).`},
+ {q:"To use a binary semaphore for mutual exclusion, its initial value should be:",o:["1","0","2","-1"],a:0,
+  e:`القيمة 1 = القفل متاح. أول wait بتخلّيها 0 وتدخل، والتانية بتتبلوك.`},
+ {q:"To force statement S1 (in P1) to run before S2 (in P2) using a semaphore, its initial value should be:",o:["0","1","2","The number of processes"],a:0,
+  e:`بنبدأ بـ 0 عشان P2 لما تعمل wait() تتبلوك لحد ما P1 تعمل signal() بعد S1.`},
+ {q:"A counting semaphore is best suited to control:",o:["A pool of identical resources, such as 5 printers","A single lock","The order of two statements only","A race-free counter"],a:0,
+  e:`بنبدأه بعدد الموارد المتاحة (مثلاً 5 طابعات). كل wait بتاخد واحدة وكل signal بترجّع واحدة.`},
+ {q:"Which feature does a binary semaphore have that a basic mutex lock does not?",o:["It can be used for ordering/synchronization, not only mutual exclusion","It never blocks","It cannot be misused","It is always faster"],a:0,
+  e:`الـ semaphore بيدعم الـ ordering (زي مثال S1 قبل S2) وبيدعم blocking مع queue.`},
+ {q:"What is a contended lock?",o:["A lock that a thread has to wait for because another thread holds it","A lock that is free","A lock used by one thread only","A lock stored on disk"],a:0,
+  e:`Contended = في thread اتحجزت عشان غيرها ماسك القفل. Uncontended = متاح فوراً.`},
+ {q:"Two threads each execute balance = balance + 100 with no synchronization, starting from balance = 0. What results are possible?",o:["100 or 200","Only 200","Only 100","The program always crashes"],a:0,
+  e:`لو الاتنين قروا 0 قبل ما حد يكتب هيكتبوا 100 (تحديث ضايع). لو اتنفّذوا بالتتابع هتبقى 200.`},
+ {q:"Several threads only READ a shared table and none of them writes. Is there a race condition?",o:["No, read-only access is safe","Yes, always","Yes, but only on multicore","Only if the table is big"],a:0,
+  e:`مش كل وصول متزامن Race. المشكلة بتحصل لما واحد على الأقل <b>بيكتب</b> والباقي بيقرا أو بيكتب.`},
+ {q:"A process sitting in its remainder section prevents other processes from entering a free critical section. Which requirement is violated?",o:["Progress","Bounded waiting","Mutual exclusion","Atomicity"],a:0,
+  e:`العملية اللي في الـ remainder section مينفعش تمنع غيرها يدخل الـ C.S. الفاضي. ده شرط الـ <b>Progress</b>.`},
+ {q:"A semaphore is initialized to 0 and P2 calls wait() before P1 calls signal(). What happens?",o:["P2 blocks until P1 signals","P2 runs immediately","The semaphore becomes -1 and P2 crashes","P1 is terminated"],a:0,
+  e:`S=0 يعني wait بتتبلوك. لما P1 تعمل signal() بتصحّي P2. ده بالظبط الـ ordering.`},
+ {q:"A critical section takes only a few CPU cycles on a multicore machine with low contention. The best lock choice is:",o:["A spinlock","A blocking mutex with a context switch","A counting semaphore with value 10","No lock at all"],a:0,
+  e:`القفل قصير جداً ← اللف أرخص من context switch. وده بالظبط اللي اتقال: spinlocks مع low contention وcritical sections قصيرة.`},
+ {q:"Why is a spinlock a poor choice when the critical section is long?",o:["Waiting threads burn CPU cycles while spinning","It cannot protect long code","It causes a compile error","It deletes the shared data"],a:0,
+  e:`كل thread منتظرة بتحرق CPU من غير شغل مفيد. في الانتظار الطويل الأفضل blocking.`},
+ {q:"A thread acquires a mutex but forgets to release it. What is the likely effect?",o:["Other threads that need the lock wait forever","Nothing, the OS releases it automatically after one second","The lock becomes a semaphore","Mutual exclusion is violated"],a:0,
+  e:`القفل فضل متمسك فكل اللي بيطلبوه هيستنوا للأبد. ولهذا بنستخدم try/finally أو <code>lock</code> اللي بيحرّر أوتوماتيك.`,h:true},
+ {q:"A semaphore meant to act as a mutex is mistakenly initialized to 2. What goes wrong?",o:["Two processes can enter the critical section together, so mutual exclusion is lost","Nobody can ever enter","The order of statements is reversed","It becomes a spinlock"],a:0,
+  e:`القيمة 2 معناها wait تعدّي مرتين قبل ما تتبلوك، فاتنين جوه الـ C.S. في نفس الوقت. للـ mutex لازم 1.`,h:true},
+ {q:"The ordering semaphore (S1 must run before S2) is mistakenly initialized to 1 instead of 0. What can happen?",o:["P2 may pass wait() and run S2 before P1 runs S1","P1 blocks forever","The semaphore deadlocks immediately","Nothing, it works the same"],a:0,
+  e:`مع القيمة 1 أول wait() بتعدّي من غير ما تستنى signal() ← S2 ممكن تتنفّذ قبل S1.`,h:true},
+ {q:"Why is the whole read-modify-write of count++ placed inside the critical section instead of only the final store?",o:["Another thread can read the old value between the load and the store, causing a lost update","Because the load is slower than the store","Because stores are not allowed outside locks","Because registers are shared"],a:0,
+  e:`المشكلة بتبدأ لما حد يقرا القيمة القديمة قبل ما التانية تكتب. لازم الـ load والـ add والـ store يبقوا كتلة واحدة.`,h:true}
+];
+const ES6=[
+ {q:"Q1. Define a race condition and name its three key elements. Using the Producer–Consumer example (count = 5), show step by step how count can end up as 4. Is every concurrent access a race condition?",
+  a:`<p><b>Race condition:</b> عدة عمليات بتوصل لنفس البيانات ومعدلاها في نفس الوقت، والنتيجة بتتوقف على ترتيب الوصول (الأسرع بيكسب).</p>
+  <p><b>العناصر:</b> Shared data، Concurrent access، وترتيب التنفيذ بيغيّر النتيجة.</p>
+  <p><b>التتبع:</b> count++ = LOAD/ADD/STORE وcount-- = LOAD/SUB/STORE.</p>
+  <ul><li>T0: Producer reg1 = 5. T1: reg1 = 6.</li><li>T2: Consumer reg2 = 5 (لسه 5!). T3: reg2 = 4.</li><li>T4: Producer يكتب count = 6. T5: Consumer يكتب count = <b>4</b> ❌ والصح 5.</li></ul>
+  <p><b>مش كل وصول متزامن Race:</b> لو كل الـ threads بتقرا بس (read-only) مفيش مشكلة. المشكلة لو واحد على الأقل بيكتب.</p>
+  <div class="kw">كلمات مفتاحية: shared data – concurrent – order – load/add/store – lost update – read-only is safe</div>`},
+ {q:"Q2. Describe the critical-section problem and its general structure. State the three requirements of a valid solution and give an example of a solution that violates each one.",
+  a:`<p><b>المشكلة:</b> الكود اللي بيلمس بيانات مشتركة (critical section) لازم عملية واحدة بس تنفّذه في المرة. الهيكل: <b>Entry ← Critical ← Exit ← Remainder</b>.</p>
+  <div class="tw"><table class="tbl"><tr><th>الشرط</th><th>المعنى</th><th>مثال انتهاك</th></tr>
+  <tr><td>Mutual Exclusion</td><td>واحدة بس جوه الـ C.S.</td><td>قفل بيسمح بدخول اتنين (semaphore بقيمة 2)</td></tr>
+  <tr><td>Progress</td><td>الـ C.S. فاضي ← قرار من غير تأجيل، وعملية في remainder متمنعش غيرها</td><td>عملية في الـ remainder section ماسكة الدور وبتمنع غيرها</td></tr>
+  <tr><td>Bounded Waiting</td><td>حد أقصى لعدد مرات تخطّي العملية المنتظرة</td><td>عملية بتدخل 1000 مرة وغيرها مستني للأبد</td></tr></table></div>
+  <div class="kw">كلمات مفتاحية: entry/critical/exit/remainder – mutual exclusion – progress – bounded waiting</div>`},
+ {q:"Q3. (Problem) count = 10. The Producer runs count++ and the Consumer runs count-- (each is load, modify, store). List all possible final values of count and give an interleaving that produces each one.",
+  a:`<p>الاحتمالات: <b>10 أو 9 أو 11</b>.</p>
+  <ul><li><b>10 (صح):</b> التتابع الكامل: Producer كله ثم Consumer كله (أو العكس).</li>
+  <li><b>9:</b> P: load(10), add(11) ← C: load(10), sub(9) ← P: store(11) ← C: store(<b>9</b>). الـ Consumer بيكتب آخر حاجة فتضيع زيادة الـ Producer.</li>
+  <li><b>11:</b> نفس التداخل لكن <b>Producer</b> بيكتب آخر حاجة: ... C: store(9) ← P: store(<b>11</b>).</li></ul>
+  <p>الصح لازم يبقى 10 (زوّدنا وقلّلنا واحد). النتايج 9 و11 دليل على <b>lost update</b>.</p>
+  <div class="kw">كلمات مفتاحية: interleaving – last writer wins – lost update – 9, 10, 11</div>`},
+ {q:"Q4. Explain mutex locks: what are acquire() and release(), why must they be atomic, and what is a spinlock? When is a spinlock appropriate and when is it not? What is lock contention?",
+  a:`<p><b>Mutex:</b> قفل بيمسكه process واحدة. <code>acquire()</code> تستنى لو القفل مش متاح وبعدين تمسكه، <code>release()</code> تحرّره.</p>
+  <pre class="code">acquire() { while (!available) ; available = false; }
+release() { available = true; }</pre>
+  <p><b>ليه Atomic؟</b> لو اتنين عدّوا الـ while مع بعض قبل <code>available = false</code> هيدخلوا الاتنين فبيضيع الـ mutual exclusion.</p>
+  <p><b>Spinlock:</b> mutex بـ busy waiting. مناسب لو القفل هيتمسك أقل من context switchين (critical sections قصيرة، multicore، low contention). مش مناسب للانتظار الطويل لأنه بيحرق CPU.</p>
+  <p><b>Contention:</b> contended = thread بتتحجز لأن غيرها ماسك القفل. High contention بيوطّي الأداء.</p>
+  <div class="kw">كلمات مفتاحية: acquire/release – atomic – busy wait – two context switches – contention</div>`},
+ {q:"Q5. Define a semaphore and write the code of wait() and signal(). Compare binary and counting semaphores. If a pool has 5 printers and 6 processes request one each, what happens?",
+  a:`<p><b>Semaphore:</b> متغير integer بيتلمس بس بعمليتين atomic.</p>
+  <pre class="code">wait(S)   { while (S &lt;= 0) ; S--; }
+signal(S) { S++; }</pre>
+  <div class="tw"><table class="tbl"><tr><th>Binary</th><th>Counting</th></tr>
+  <tr><td>0 أو 1<br>مكافئ للـ mutex<br>mutual exclusion بسيط</td><td>أي integer<br>بيتحكم في موارد متعددة<br>بنبدأه بعدد الموارد</td></tr></table></div>
+  <p><b>طابعات:</b> نبدأ S = 5. أول 5 عمليات بتعمل wait فيدخلوا (S=0). السادسة بتتبلوك. لما حد يخلّص ويعمل signal، السادسة بتتصحّى وتاخد الطابعة.</p>
+  <div class="kw">كلمات مفتاحية: wait=P – signal=V – atomic – binary vs counting – pool of resources</div>`},
+ {q:"Q6. (Problem) Use semaphores to: (a) guarantee that S1 in P1 runs before S2 in P2, and (b) protect a shared counter used by two threads. Give the initial value and the code, and explain what happens if P2 starts first in (a).",
+  a:`<p><b>(a) الترتيب:</b> semaphore <code>synch</code> قيمته الابتدائية <b>0</b>.</p>
+  <pre class="code">// P1:               // P2:
+S1();                synch.Wait();
+synch.Release();     S2();</pre>
+  <p>لو P2 بدأت الأول: <code>Wait()</code> تلاقي S=0 فتتبلوك. لما P1 تخلّص S1 وتعمل <code>Release()</code> بتصحّيها وتنفّذ S2. من غير busy waiting.</p>
+  <p><b>(b) الحماية:</b> semaphore <code>mutex</code> قيمته <b>1</b>.</p>
+  <pre class="code">mutex.Wait();
+try { counter++; }
+finally { mutex.Release(); }</pre>
+  <p>أول thread تعمل Wait تخلّي القيمة 0 وتدخل. التانية تتبلوك لحد ما الأولى تعمل Release.</p>
+  <div class="kw">كلمات مفتاحية: init 0 for ordering – init 1 for mutual exclusion – try/finally – blocking</div>`},
+ {q:"Q7. Compare mutex locks (spinlocks) and binary semaphores in terms of values, busy waiting, blocking, synchronization power and complexity. Then compare busy waiting with blocking.",
+  a:`<div class="tw"><table class="tbl"><tr><th>الجانب</th><th>Mutex (Spinlock)</th><th>Binary Semaphore</th></tr>
+  <tr><td>القيم</td><td>Boolean</td><td>Integer 0/1</td></tr>
+  <tr><td>Busy waiting</td><td>آه (عادةً)</td><td>اختياري</td></tr>
+  <tr><td>Blocking</td><td>لأ (الأساسي)</td><td>آه (مع queue)</td></tr>
+  <tr><td>القدرة</td><td>Mutual exclusion بس</td><td>Mutual exclusion + Ordering</td></tr>
+  <tr><td>التعقيد</td><td>بسيط</td><td>أكثر مرونة</td></tr></table></div>
+  <p><b>Busy waiting:</b> مفيش context switch لكن بيحرق CPU. <b>Blocking:</b> بيوفّر الـ CPU لكن بيدفع تكلفة context switch. الأول للانتظار القصير والتاني للطويل.</p>
+  <div class="kw">كلمات مفتاحية: Boolean vs integer – busy wait vs block – ordering – flexibility</div>`},
+ {q:"Q8. (Scenario) Two threads concurrently execute deposit and withdraw operations on the same bank balance. Identify the critical section, explain the possible error, and propose two fixes. Which requirements does your lock-based fix satisfy?",
+  a:`<p><b>الـ Critical section:</b> الكود اللي بيقرا الرصيد ويعدّله ويكتبه (<code>balance = balance ± x</code>).</p>
+  <p><b>الخطأ:</b> لو الاتنين قروا نفس الرصيد قبل ما حد يكتب، واحد من التحديثين بيضيع (race condition).</p>
+  <p><b>الحل ١:</b> <code>lock (_lock) { balance += x; }</code> أو mutex/binary semaphore بقيمة 1 حوالين الـ read-modify-write كله.</p>
+  <p><b>الحل ٢:</b> عملية atomic زي <code>Interlocked.Add</code> (أو Increment للعداد).</p>
+  <p><b>الشروط:</b> Mutual exclusion متحقق لأن واحد بس جوه الـ C.S. Progress متحقق لو خارج الـ C.S. محدّش بيمنع. Bounded waiting بيعتمد على عدالة الـ lock.</p>
+  <div class="kw">كلمات مفتاحية: critical section – read-modify-write – lock – Interlocked – mutual exclusion</div>`}
+];
+
+const QS7=[
+ {q:"Which definition describes a deadlock?",o:["Every process in a set waits for an event that only another process in the set can cause","One process is never given the CPU","Two processes write to the same variable","A process uses more memory than available"],a:0,
+  e:`Deadlock = كل عملية في المجموعة مستنية حدث لا يقدر يعمله غير عملية تانية في المجموعة نفسها، فمحدّش يتحرك.`},
+ {q:"In which order does a process use a resource?",o:["Request, use, release","Use, request, release","Release, request, use","Request, release, use"],a:0,
+  e:`الترتيب: <b>Request ← Use ← Release</b>.`},
+ {q:"Which set lists the four necessary (Coffman) conditions for deadlock?",o:["Mutual exclusion, hold and wait, no preemption, circular wait","Mutual exclusion, progress, bounded waiting, aging","Hold and wait, starvation, preemption, safe state","Circular wait, convoy, aging, atomicity"],a:0,
+  e:`شروط Coffman الأربعة: Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait.`},
+ {q:"What does the Hold and Wait condition mean?",o:["A process holds a resource while waiting for additional resources held by others","A process waits without holding anything","A resource is shared by everybody","The OS takes resources away"],a:0,
+  e:`ماسكة مورد وطالبة تاني ماسكه غيرها. لو طلبت وهي مش ماسكة حاجة مفيش hold and wait.`},
+ {q:"What does the No Preemption condition mean?",o:["A resource can be released only voluntarily by the process holding it, after it finishes its task","A resource can be taken back at any time","Processes cannot be created","Only the kernel can hold resources"],a:0,
+  e:`المورد مبيتحرّرش غير بإرادة اللي ماسكه بعد ما يخلص شغله.`},
+ {q:"In a resource-allocation graph, an edge from process Pi to resource Rj represents:",o:["A request: Pi is waiting for an instance of Rj","An assignment: Pi holds Rj","A release of Rj","A cycle"],a:0,
+  e:`Pi ← Rj = <b>request</b>. وRj ← Pi = <b>assignment</b> (Pi ماسكة instance).`},
+ {q:"If a resource-allocation graph contains NO cycle, then:",o:["There is no deadlock","There is certainly a deadlock","A deadlock is possible","The system is unsafe"],a:0,
+  e:`مفيش cycle ← مفيش deadlock (حتى لو الموارد متعددة).`},
+ {q:"A cycle exists in a graph where every resource has exactly one instance. The result is:",o:["Deadlock for sure","No deadlock","Maybe a deadlock","Starvation only"],a:0,
+  e:`مع instance واحد لكل مورد، الـ cycle معناه deadlock أكيد.`},
+ {q:"A cycle exists but some resources have several instances. The system:",o:["May or may not be deadlocked; more analysis is needed","Is surely deadlocked","Is surely safe","Is surely starving"],a:0,
+  e:`الـ cycle شرط لازم لكن <b>مش كافي</b> مع الـ instances المتعددة.`},
+ {q:"Which one is NOT one of the four approaches to handle deadlocks in the lecture?",o:["Context switching","Prevention","Avoidance","Detection and recovery"],a:0,
+  e:`الطرق: Prevention, Avoidance, Detection &amp; Recovery، وIgnore (ostrich). الـ context switching ملوش علاقة.`},
+ {q:"Which approach do most general-purpose operating systems use for deadlocks?",o:["Ignore it (ostrich)","Prevention of mutual exclusion","Always rollback","Banker-style detection every second"],a:0,
+  e:`أغلب الأنظمة العامة بتتجاهل المشكلة، فالمبرمج هو اللي لازم ينتبه (مثلاً lock ordering).`},
+ {q:"Requiring every process to request all its resources before it begins execution breaks which condition?",o:["Hold and Wait","Mutual Exclusion","No Preemption","Circular Wait"],a:0,
+  e:`لو أخدت كل حاجة مرة واحدة، مبتبقاش ماسكة حاجة وطالبة غيرها ← <b>Hold and Wait</b> اتكسر.`},
+ {q:"Imposing a total order on resource types and requesting them in increasing order breaks which condition?",o:["Circular Wait","Hold and Wait","Mutual Exclusion","No Preemption"],a:0,
+  e:`الترتيب بيمنع تكوّن دايرة انتظار ← <b>Circular Wait</b>.`},
+ {q:"Which two methods does the lecture list for recovering from a deadlock?",o:["Process termination and resource preemption","Aging and priority inversion","Spinlocks and semaphores","Paging and swapping"],a:0,
+  e:`Recovery: إنهاء عمليات (Process Termination) أو سحب موارد (Resource Preemption).`},
+ {q:"Which is NOT one of the three issues that must be addressed in resource preemption?",o:["Dispatch latency","Selecting a victim","Rollback","Starvation"],a:0,
+  e:`المشاكل التلاتة: Selecting a victim، Rollback، Starvation.`},
+ {q:"In the traffic-jam analogy, how is the deadlock resolved?",o:["One car backs up (preempt resources and roll back)","All cars drive forward at once","The road is widened","The cars swap drivers"],a:0,
+  e:`رجوع عربية لورا = <b>preemption + rollback</b>. وممكن عربيات كتير ترجع، وممكن Starvation.`},
+ {q:"Why can mutual exclusion NOT be broken for a printer?",o:["A printer is non-sharable; two jobs interleaved would be garbage","Printers are consumable resources","Printers are always preemptable","Printers have many instances"],a:0,
+  e:`الـ printer non-sharable. الموارد Sharable بس (زي ملفات read-only) هي اللي ينفع تتشارك.`},
+ {q:"What are the drawbacks of breaking Hold and Wait by requesting all resources up front?",o:["Low resource utilization and possible starvation","It needs more RAM only","It breaks mutual exclusion","It increases context switches only"],a:0,
+  e:`بتمسك موارد من أول لحظة حتى لو هتحتاجها متأخر ← استغلال ضعيف، والعملية اللي محتاجة كتير ممكن متلاقيش كلهم مع بعض ← starvation.`},
+ {q:"Resource order: tape drive = 1, disk drive = 5, printer = 12. Which request sequence violates the ordering rule?",o:["Disk, then tape","Tape, then disk","Tape, then printer","Disk, then printer"],a:0,
+  e:`القاعدة: ترتيب تصاعدي. الـ disk (5) قبل الـ tape (1) ينزل في الرقم ← ممنوع.`},
+ {q:"What is the difference between deadlock and starvation?",o:["In deadlock the whole set is stuck for good; in starvation one process is delayed indefinitely","They are the same thing","Starvation needs a cycle, deadlock does not","Deadlock only affects the CPU"],a:0,
+  e:`Deadlock: المجموعة كلها واقفة للأبد. Starvation: عملية واحدة (أو أكتر) بتتأجل باستمرار والباقي شغال.`},
+ {q:"Does an unsafe state mean that a deadlock has already occurred?",o:["No, it means a deadlock is possible but not certain","Yes, always","Only with one instance per resource","Only in distributed systems"],a:0,
+  e:`Unsafe ≠ Deadlock. الـ unsafe معناها ممكن يحصل، مش أكيد حصل.`},
+ {q:"A process whose request is denied releases all the resources it holds and restarts later when it can get everything. Which Coffman condition is broken?",o:["No Preemption","Mutual Exclusion","Hold and Wait","Circular Wait"],a:0,
+  e:`بنسحب الموارد منها بإرادتها (أو بالقوة) ← بنكسر <b>No Preemption</b>. والتطبيق عملي بس للموارد اللي حالتها تتحفظ.`},
+ {q:"Thread T1 runs lock(A) then lock(B). Thread T2 runs lock(B) then lock(A). What can happen?",o:["Deadlock if each gets its first lock before the other gets its second","Deadlock never happens","Mutual exclusion is broken","Only starvation"],a:0,
+  e:`T1 ماسكة A وطالبة B، وT2 ماسكة B وطالبة A ← <b>Circular wait</b> ← Deadlock. الحل: الاتنين ياخدوا A قبل B.`},
+ {q:"Why should the number of rollbacks be included in the cost when choosing a victim?",o:["To avoid always choosing the same process, which would starve","To make rollbacks faster","To avoid using preemption","To break mutual exclusion"],a:0,
+  e:`لو الضحية دايماً نفس العملية، هتتجوّع. زيادة عدد الـ rollbacks في التكلفة بتخلّي الاختيار يتوزّع.`,h:true},
+ {q:"A system has 3 processes. Each needs 2 instances of the same resource type before it can finish, and the system has exactly 3 instances in total. Can a deadlock occur?",o:["Yes: each process may hold one instance and wait for a second","No: 3 instances are enough for everyone","Only if there are more than 3 processes","Only if the resource is sharable"],a:0,
+  e:`لو كل process خدت instance واحدة (3 كلهم) مفيش حاجة فاضية ← كل واحدة مستنية التانية ← <b>Deadlock</b>. محتاجين 4 على الأقل (n(m−1)+1 = 3×1+1).`,h:true},
+ {q:"The same 3 processes (each needs 2 instances) but now the system has 4 instances. Can a deadlock occur?",o:["No: at least one process can always get its second instance and finish","Yes, with the same argument","Yes, if one process asks first","Only with preemption"],a:0,
+  e:`أسوأ توزيع: 1 و1 و1 وفاضل 1، فواحدة هتاخده وتكمّل وتحرّر 2 فيكمّلوا التانيين. <b>مفيش deadlock</b>.`,h:true},
+ {q:"In a graph, R1 has 2 instances held by P2 and P3, and R2 has 2 instances held by P1 and P4. P1 requests R1 and P3 requests R2. Why is there no deadlock although there is a cycle?",o:["P2 and P4 are not waiting; they will finish and release instances","Because cycles never matter","Because P1 and P3 will be terminated","Because R1 and R2 are sharable"],a:0,
+  e:`P2 وP4 مش في أي طلب، هيخلّصوا ويحرّروا الـ instances، فـ P1 وP3 هياخدوا اللي محتاجينه والـ cycle بيتفكّ.`,h:true},
+ {q:"A system in which all resources are sharable (no resource requires exclusive use) can never suffer from resource deadlock because:",o:["Mutual exclusion, a necessary condition, never holds","Circular wait always holds","Preemption is always possible","Processes never wait"],a:0,
+  e:`الـ Deadlock محتاج الأربع شروط مع بعض. لو الـ Mutual Exclusion مش موجود، شرط واحد اتكسر ← مفيش deadlock.`,h:true},
+ {q:"For consumable resources (messages, signals), when can a deadlock occur according to the lecture?",o:["If receive_message() is blocking and each process waits for a message from another","Never","Only if the buffer is large","Only for reusable resources"],a:0,
+  e:`لو كل process بتعمل receive_message() بتتبلوك وبتستنى رسالة من اللي تانية ← كلهم واقفين.`}
+];
+const ES7=[
+ {q:"Q1. Define deadlock and explain the system model (resource types, instances, request–use–release). State the four necessary conditions with a short example. How is deadlock different from starvation?",
+  a:`<p><b>Deadlock:</b> كل process في مجموعة مستنية حدث لا يقدر يسببه إلا process تانية في نفس المجموعة، فمحدّش يكمل.</p>
+  <p><b>System model:</b> موارد محدودة R1…Rm، كل نوع Ri له Wi instances. الـ process بتطلب (Request) وتستخدم (Use) وتحرّر (Release).</p>
+  <div class="tw"><table class="tbl"><tr><th>الشرط</th><th>المعنى</th></tr>
+  <tr><td>Mutual Exclusion</td><td>مورد لواحدة بس في المرة</td></tr>
+  <tr><td>Hold and Wait</td><td>ماسكة مورد وبتستنى تاني</td></tr>
+  <tr><td>No Preemption</td><td>المورد مبيتسحبش بالقوة</td></tr>
+  <tr><td>Circular Wait</td><td>دايرة انتظار</td></tr></table></div>
+  <p><b>مثال:</b> P1 ماسكة الطابعة وطالبة الـ scanner، وP2 ماسكة الـ scanner وطالبة الطابعة. الأربع شروط متحققين.</p>
+  <p><b>الفرق عن Starvation:</b> في Deadlock المجموعة كلها واقفة للأبد. في Starvation عملية (أو أكتر) بتتأجل كتير والباقي شغال.</p>
+  <div class="kw">كلمات مفتاحية: waiting for event from the set – request/use/release – four conditions – starvation</div>`},
+ {q:"Q2. Explain the notation of a resource-allocation graph. Describe how to decide whether a graph shows a deadlock in three cases: no cycle, cycle with single-instance resources, and cycle with multi-instance resources. Why is a cycle necessary but not sufficient?",
+  a:`<p><b>الرسم:</b> دواير = processes، مربعات = resource types (كل نقطة instance). سهم <b>Pi ← Rj</b> = request. سهم <b>Rj ← Pi</b> = assignment.</p>
+  <div class="tw"><table class="tbl"><tr><th>الحالة</th><th>النتيجة</th></tr>
+  <tr><td>مفيش cycle</td><td>مفيش deadlock</td></tr>
+  <tr><td>cycle + كل مورد instance واحد</td><td>deadlock أكيد</td></tr>
+  <tr><td>cycle + instances متعددة</td><td>ممكن، ومحتاج تحليل</td></tr></table></div>
+  <p><b>ليه مش كافي؟</b> لو عملية خارج الـ cycle ماسكة instance وهتخلّص وتحرّرها، العملية اللي في الـ cycle تاخدها والـ cycle يتفك. (مثال: R1 وR2 بـ instancesين، P2 وP4 مش مستنيين).</p>
+  <div class="kw">كلمات مفتاحية: request edge – assignment edge – cycle – single vs multiple instances – necessary not sufficient</div>`},
+ {q:"Q3. (Problem) Resource-Allocation Graph (1): R1 has 4 instances (two assigned: one to P1 and one to P2). R2 has 1 instance assigned to P3. R3 has 2 instances, both assigned to P2. Requests: P2 requests R2, P3 requests R3. Describe the graph, find any cycle, and decide if there is a deadlock.",
+  a:`<p><b>وصف:</b> P1 ماسكة R1 (ومش بتطلب حاجة). P2 ماسكة R1 والاتنين instances بتوع R3، وطالبة R2. P3 ماسكة R2 وطالبة R3.</p>
+  <p><b>Cycle:</b> نعم: P2 ← R2 ← P3 ← R3 ← P2.</p>
+  <p><b>Deadlock؟ نعم (P2 وP3):</b> R2 له instance واحد ماسكه P3. وR3 له instancesين الاتنين ماسكهم P2 فمفيش حاجة فاضية تدّيها لـ P3. P2 مستنية P3 وP3 مستنية P2، ومحدّش خارج الـ cycle هيحرّر حاجة محتاجينها (P1 بتخلّص وبتحرّر R1 بس ده مش المورد المطلوب).</p>
+  <p><b>ملحوظة:</b> لو كان في instance فاضي من R3 كان P3 هتاخده وتخلّص، ولا يحصل deadlock.</p>
+  <div class="kw">كلمات مفتاحية: cycle P2-R2-P3-R3 – single-instance R2 – all R3 instances held in the cycle</div>`},
+ {q:"Q4. (Problem) Resource-Allocation Graph (2): P1 requests R1. R1 (1 instance) is held by P2. P2 requests R2. R2 (1 instance) is held by P3. P3 requests R3, which has 3 instances, all free. R4 has 2 instances held by P1 and P2. Is there a cycle? Is there a deadlock? Show the order in which the processes can finish.",
+  a:`<p><b>Cycle:</b> لأ. السلسلة P1 ← R1 ← P2 ← R2 ← P3 ← R3 بتنتهي عند R3 (مفيش رجوع).</p>
+  <p><b>Deadlock:</b> لأ. P3 طلبت R3 وفيه instances فاضية ← تتنفّذ وتخلّص وتحرّر R2. بعدها P2 تاخد R2 وتخلّص وتحرّر R1. بعدها P1 تاخد R1 وتخلّص.</p>
+  <p><b>ترتيب الإنهاء:</b> P3 ← P2 ← P1.</p>
+  <div class="kw">كلمات مفتاحية: no cycle – free instances – chain resolves from the end</div>`},
+ {q:"Q5. For each Coffman condition, explain how it can be prevented and the drawback. Which one is the most practical to break, and why?",
+  a:`<div class="tw"><table class="tbl"><tr><th>الشرط</th><th>طريقة الكسر</th><th>العيب</th></tr>
+  <tr><td>Mutual Exclusion</td><td>موارد Sharable (read-only files)</td><td>مستحيل للـ printers والـ locks</td></tr>
+  <tr><td>Hold and Wait</td><td>اطلب كل الموارد قبل البدء أو متطلبش وإنت ماسك حاجة</td><td>استغلال ضعيف + starvation</td></tr>
+  <tr><td>No Preemption</td><td>لو الطلب اترفض حرّر كل اللي ماسكه وابدأ تاني</td><td>للموارد اللي حالتها تتحفظ بس (CPU, memory)</td></tr>
+  <tr><td>Circular Wait</td><td>ترتيب كلي للموارد وطلبها تصاعدياً (tape=1, disk=5, printer=12)</td><td>المبرمجين لازم يلتزموا</td></tr></table></div>
+  <p><b>الأكتر عملية:</b> <b>Circular Wait</b> (lock ordering) لأنه مفيهوش تكلفة تشغيل، وبيتطبق في الكود بس.</p>
+  <div class="kw">كلمات مفتاحية: break one condition – sharable – all at once – release on denial – total ordering</div>`},
+ {q:"Q6. (Code problem) Thread T1 executes lock(A); lock(B); work; and thread T2 executes lock(B); lock(A); work. Show an interleaving that deadlocks, explain which Coffman conditions hold, then fix the code and explain why the fix works.",
+  a:`<p><b>تداخل الـ Deadlock:</b></p>
+  <ol><li>T1: lock(A) ✅</li><li>T2: lock(B) ✅</li><li>T1: lock(B) ← بتستنى T2</li><li>T2: lock(A) ← بتستنى T1</li></ol>
+  <p><b>الشروط:</b> Mutual exclusion (القفل لواحد)، Hold and wait (كل واحدة ماسكة قفل وطالبة تاني)، No preemption (القفل بيتحرّر بإرادة صاحبه)، Circular wait (T1 ← T2 ← T1).</p>
+  <p><b>الحل: lock ordering:</b></p>
+  <pre class="code">// الاتنين:
+lock (A) {
+    lock (B) { /* work */ }
+}</pre>
+  <p><b>ليه ينجح؟</b> اللي مستنية A مش ماسكة أي حاجة، فمفيش دايرة تتكوّن (Circular wait اتكسر).</p>
+  <div class="kw">كلمات مفتاحية: opposite order – circular wait – same global order – waiting thread holds nothing</div>`},
+ {q:"Q7. Explain the two recovery methods from deadlock. Which factors are used to choose which process to abort? What three issues arise in resource preemption?",
+  a:`<p><b>١) Process Termination:</b> (أ) إنهاء كل العمليات المتشابكة. (ب) إنهاء واحدة واحدة لحد ما الـ cycle يتفك.</p>
+  <p><b>عوامل الاختيار:</b> الأولوية، مدة التشغيل والمتبقي للإنهاء، الموارد المستخدمة، الموارد المطلوبة، عدد العمليات اللي هتتقتل، وهل interactive ولا batch.</p>
+  <p><b>٢) Resource Preemption:</b> نسحب مورد من process ونديه لغيرها. المشاكل:</p>
+  <ul><li><b>Selecting a victim:</b> أنهي موارد وعمليات نسحب منها (أقل تكلفة).</li>
+  <li><b>Rollback:</b> نرجّع العملية لحالة آمنة ونعيد تشغيلها منها.</li>
+  <li><b>Starvation:</b> نفس العملية ممكن تتختار كل مرة، فنحسب عدد الـ rollbacks في التكلفة.</li></ul>
+  <div class="kw">كلمات مفتاحية: abort all vs one at a time – priority – cost – victim – rollback – starvation</div>`},
+ {q:"Q8. (Problem + Design) (a) A system has 3 processes, each of which needs 2 instances of the same resource type to finish. What is the minimum number of instances that guarantees no deadlock? Justify. (b) Which deadlock-handling strategy would you choose for a desktop OS and for a life-support medical device? Why?",
+  a:`<p><b>(a)</b> أسوأ حالة: كل process ماسكة instance واحدة وطالبة التانية. لو الإجمالي 3 ← مفيش حاجة فاضية ← <b>deadlock</b>. لو 4 ← واحدة هتاخد الرابعة وتخلّص وتحرّر 2 فيكمّل الباقي. إذاً الحد الأدنى = n(m−1)+1 = 3×1+1 = <b>4</b>.</p>
+  <p><b>(b)</b> <b>Desktop OS:</b> ممكن Ignore (ostrich) لأن الـ deadlock نادر وتكلفة الـ prevention عالية، مع التزام المبرمجين بـ lock ordering، والمستخدم يقدر يقفل البرنامج. <b>Life-support:</b> لازم Prevention (مثلاً ترتيب موارد صارم) لأن مفيش وقت للاكتشاف والـ recovery، وفشل الـ deadlock ممكن يكون كارثة.</p>
+  <div class="kw">كلمات مفتاحية: n(m−1)+1 – worst-case distribution – ostrich – prevention – safety-critical</div>`}
+];
+
 /* ================= engine ================= */
-const QUIZ=[null,{Q:QS1,topic:'المقدمة والـ Interrupts'},{Q:QS2,topic:'أنواع الأنظمة والـ System Calls'},{Q:QS3,topic:'الـ Processes'},{Q:QS4,topic:'الـ Threads'}];
-const ESS=[null,ES1,ES2,ES3,ES4];
+const QUIZ=[null,{Q:QS1,topic:'المقدمة والـ Interrupts'},{Q:QS2,topic:'أنواع الأنظمة والـ System Calls'},{Q:QS3,topic:'الـ Processes'},{Q:QS4,topic:'الـ Threads'},{Q:QS5,topic:'الـ CPU Scheduling'},{Q:QS6,topic:'الـ Process Synchronization'},{Q:QS7,topic:'الـ Deadlocks'}];
+const ESS=[null,ES1,ES2,ES3,ES4,ES5,ES6,ES7];
 function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function mountQuiz(root,Q,topic){
   const hasH=Q.some(x=>x.h);
@@ -2201,17 +3245,17 @@ function mountQuiz(root,Q,topic){
 }
 function mountEssays(root,E,last){
   root.innerHTML=`<section><h2>الأسئلة المقالية (${E.length})</h2><p>اكتب إجابتك بنفسك الأول (ولو على ورقة)، وبعدها اعرض الإجابة النموذجية وعلّم على النقاط اللي غطّيتها.</p><div class="el">${E.map((x,i)=>`<article class="q essay"><p class="eq">${x.q}</p><textarea placeholder="اكتب إجابتك هنا (اختياري)..." aria-label="your answer"></textarea><button class="btn" data-e="${i}">👀 اعرض الإجابة النموذجية</button><div class="model" hidden>${x.a}</div></article>`).join('')}</div></section>
-  <div class="row nextrow">${last?'<div class="final">🎉 خلّصت مراجعة كل المحاضرات. بالتوفيق!</div>':'<button class="btn" data-next="1">المحاضرة اللي بعدها →</button>'}</div>`;
+  <div class="row nextrow">${last?'<div class="final"> </div>':'<button class="btn" data-next="1">المحاضرة اللي بعدها →</button>'}</div>`;
   root.addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;const m=b.parentElement.querySelector('.model');m.hidden=!m.hidden;b.textContent=m.hidden?'👀 اعرض الإجابة النموذجية':'🙈 اخفي الإجابة'});
 }
-[1,2,3,4].forEach(n=>{
+[1,2,3,4,5,6,7].forEach(n=>{
   const L=document.getElementById('lec'+n);
   mountQuiz(L.querySelector('[data-t=quiz]'),QUIZ[n].Q,QUIZ[n].topic);
-  mountEssays(L.querySelector('[data-t=essay]'),ESS[n],n===4);
+  mountEssays(L.querySelector('[data-t=essay]'),ESS[n],n===7);
 });
 /* hero stats */
 (function(){
-  const mcq=QS1.length+QS2.length+QS3.length+QS4.length,es=ES1.length+ES2.length+ES3.length+ES4.length;
+  const mcq=QS1.length+QS2.length+QS3.length+QS4.length+QS5.length+QS6.length+QS7.length,es=ES1.length+ES2.length+ES3.length+ES4.length+ES5.length+ES6.length+ES7.length;
   function cnt(el,v){let k=0;const t=setInterval(()=>{k+=Math.max(1,Math.round(v/20));if(k>=v){k=v;clearInterval(t)}el.textContent=k},35)}
   cnt($('#st-mcq'),mcq);cnt($('#st-es'),es);
 })();
@@ -2234,7 +3278,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){const [l,t]=g.dataset.go.split(':');go(+l,t);return}
   const n=e.target.closest('[data-next]');if(n){if(state.t==='quiz')go(state.l,'essay');else go(state.l+1,'explain')}
 });
-try{const p=(localStorage.getItem('os-review-pos')||'').split(':');if(p.length===2&&/^[1-4]$/.test(p[0])&&['explain','quiz','essay'].includes(p[1]))go(+p[0],p[1],true);else go(1,'explain',true)}catch(e){go(1,'explain',true)}
+try{const p=(localStorage.getItem('os-review-pos')||'').split(':');if(p.length===2&&/^[1-7]$/.test(p[0])&&['explain','quiz','essay'].includes(p[1]))go(+p[0],p[1],true);else go(1,'explain',true)}catch(e){go(1,'explain',true)}
 
 </script>
 </body>
